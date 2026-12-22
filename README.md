@@ -35,6 +35,8 @@ Ghost includes:
 - **Text Reversal** - Reverse any text
 
 ### Advanced Ticket System
+- **Custom Panels** - Multiple panels with independent channels and ticket categories
+- **Panel Images** - Separate thumbnails and large embed images
 - **Claim & Priority** - Staff ticket management
 - **Ticket Limits** - Prevent spam
 - **Transcript System** - Save ticket history
@@ -61,6 +63,11 @@ Ghost includes:
 - **Auto Picking** - Automatic winner selection
 - **Reroll System** - Pick new winners if needed
 
+### Announcements
+- **Rich Embeds** - Configure titles, text, colors, thumbnails, and images
+- **Reusable Templates** - Save and reuse server announcement formats
+- **Scheduling** - Post now or schedule a one-time announcement
+
 ### Birthday System
 - **Birthday Tracking** - Never miss a birthday
 - **Auto Announcements** - Celebrate automatically
@@ -84,6 +91,30 @@ Ghost includes:
 </td>
 </tr>
 </table>
+
+## Announcements and Ticket Panels
+
+Announcement commands require **Manage Messages**:
+
+```text
+/announcement post description:"Server update" channel:#announcements
+/announcement template-save name:release title:"Release" description:"Version 2 is live"
+/announcement schedule at:2027-01-01T12:00:00Z template:release
+/announcement schedule-list
+/announcement schedule-cancel id:abcd1234
+```
+
+Scheduled times must be ISO 8601 with a timezone and can be at most one year ahead. Failed deliveries are retried.
+
+Ticket commands require **Manage Channels**. Create up to 20 additional panels with their own channel, category, text, button, thumbnail, and image:
+
+```text
+/ticket panel-create id:billing channel:#billing-help title:"Billing Support" message:"Open a billing ticket."
+/ticket panel-edit id:billing image_url:https://example.com/support-banner.png
+/ticket panel-list
+```
+
+The thumbnail is the small image beside the embed text; the image is the large image below it. Use `/ticket panel-delete` to remove an additional panel. The existing `/ticket dashboard` edits the original panel.
 
 <a name="quick-setup"></a>
 ## Quick Setup (Recommended for non-coders)
