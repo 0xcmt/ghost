@@ -8,9 +8,8 @@ export function getPriorityMap() {
 
     for (const [key, config] of Object.entries(priorities)) {
         map[key] = {
-            name: `${config.emoji} ${config.label.toUpperCase()}`,
+            name: config.label.toUpperCase(),
             color: config.color,
-            emoji: config.emoji,
             label: config.label,
         };
     }

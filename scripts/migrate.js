@@ -69,37 +69,37 @@ const getCurrentSchemaVersion = async (client) => {
 };
 
 const createTables = async (client) => {
-  logger.info('📊 Creating database tables...');
+  logger.info(' Creating database tables...');
 
   for (const statement of tableStatements) {
     try {
       await client.query(statement);
     } catch (error) {
-      logger.error(`❌ Error creating table: ${error.message}`);
+      logger.error(` Error creating table: ${error.message}`);
       throw error;
     }
   }
 
-  logger.info('✅ All tables created successfully');
+  logger.info(' All tables created successfully');
 };
 
 const createIndexes = async (client) => {
-  logger.info('📈 Creating indexes...');
+  logger.info(' Creating indexes...');
 
   for (const statement of indexStatements) {
     try {
       await client.query(statement);
     } catch (error) {
-      logger.error(`❌ Error creating index: ${error.message}`);
+      logger.error(` Error creating index: ${error.message}`);
       throw error;
     }
   }
 
-  logger.info('✅ All indexes created successfully');
+  logger.info(' All indexes created successfully');
 };
 
 const createTriggers = async (client) => {
-  logger.info('⏰ Setting up automatic timestamps...');
+  logger.info(' Setting up automatic timestamps...');
 
   await client.query(UPDATE_TIMESTAMP_FUNCTION);
 
@@ -122,30 +122,30 @@ const createTriggers = async (client) => {
          FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();`
       );
     } catch (error) {
-      logger.error(`❌ Error creating trigger for ${table}: ${error.message}`);
+      logger.error(` Error creating trigger for ${table}: ${error.message}`);
       throw error;
     }
   }
 
-  logger.info('✅ All triggers created successfully');
+  logger.info(' All triggers created successfully');
 };
 
 const migrate = async () => {
   const client = await pool.connect();
 
   try {
-    logger.info('🚀 Starting database migration...');
+    logger.info(' Starting database migration...');
 
     await createTables(client);
     await createIndexes(client);
     await createTriggers(client);
     await recordSchemaVersion(client);
 
-    logger.info('✨ Migration completed successfully!');
-    logger.info(`📌 Schema version recorded: v${EXPECTED_SCHEMA_VERSION} (${EXPECTED_SCHEMA_LABEL})`);
-    logger.info('📚 Your database is now ready for TitanBot.');
+    logger.info(' Migration completed successfully!');
+    logger.info(` Schema version recorded: v${EXPECTED_SCHEMA_VERSION} (${EXPECTED_SCHEMA_LABEL})`);
+    logger.info('Database ready for Ghost.');
   } catch (error) {
-    logger.error('❌ Migration failed:', error);
+    logger.error(' Migration failed:', error);
     process.exit(1);
   } finally {
     client.release();
@@ -160,23 +160,23 @@ const checkMigrationVersion = async () => {
     const current = await getCurrentSchemaVersion(client);
 
     if (!current) {
-      logger.error(`❌ No schema version found in ${migrationTable}. Expected v${EXPECTED_SCHEMA_VERSION}.`);
+      logger.error(` No schema version found in ${migrationTable}. Expected v${EXPECTED_SCHEMA_VERSION}.`);
       process.exit(1);
     }
 
     const currentVersion = Number(current.version);
     if (currentVersion !== EXPECTED_SCHEMA_VERSION) {
       logger.error(
-        `❌ Schema drift detected. Expected v${EXPECTED_SCHEMA_VERSION}, found v${currentVersion}.`
+        ` Schema drift detected. Expected v${EXPECTED_SCHEMA_VERSION}, found v${currentVersion}.`
       );
       process.exit(1);
     }
 
     logger.info(
-      `✅ Schema version check passed (v${currentVersion}, label: ${current.label}).`
+      ` Schema version check passed (v${currentVersion}, label: ${current.label}).`
     );
   } catch (error) {
-    logger.error('❌ Migration check failed:', error);
+    logger.error(' Migration check failed:', error);
     process.exit(1);
   } finally {
     client.release();
@@ -190,16 +190,16 @@ const printMigrationStatus = async () => {
   try {
     const current = await getCurrentSchemaVersion(client);
     if (!current) {
-      logger.info(`ℹ️ No schema version recorded yet. Expected v${EXPECTED_SCHEMA_VERSION}.`);
+      logger.info(` No schema version recorded yet. Expected v${EXPECTED_SCHEMA_VERSION}.`);
       return;
     }
 
-    logger.info(`📌 Current schema version: v${current.version}`);
-    logger.info(`🏷️ Label: ${current.label}`);
-    logger.info(`🕒 Applied at: ${current.applied_at}`);
-    logger.info(`🎯 Expected: v${EXPECTED_SCHEMA_VERSION} (${EXPECTED_SCHEMA_LABEL})`);
+    logger.info(` Current schema version: v${current.version}`);
+    logger.info(` Label: ${current.label}`);
+    logger.info(` Applied at: ${current.applied_at}`);
+    logger.info(` Expected: v${EXPECTED_SCHEMA_VERSION} (${EXPECTED_SCHEMA_LABEL})`);
   } catch (error) {
-    logger.error('❌ Migration status failed:', error);
+    logger.error(' Migration status failed:', error);
     process.exit(1);
   } finally {
     client.release();

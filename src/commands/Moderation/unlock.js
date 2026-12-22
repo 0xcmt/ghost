@@ -66,7 +66,7 @@ export default {
             await InteractionHelper.safeEditReply(interaction, {
                 embeds: [
                     successEmbed(
-                        `🔓 **Channel Unlocked**`,
+                        ` **Channel Unlocked**`,
                         `${channel} is now unlocked. You may speak now.`,
                     ),
                 ],

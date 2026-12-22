@@ -137,7 +137,7 @@ export default {
         if (!cleanNumber) {
             return replyUserError(interaction, {
                 type: ErrorTypes.VALIDATION,
-                message: 'You must provide a number to convert.\n\n**Example:** `/baseconvert number:1010 from:BIN to:DEC`',
+                message: 'You must provide a number to convert.\n\n**Example:**`/baseconvert number:1010 from:BIN to:DEC`',
             });
         }
 
@@ -185,7 +185,7 @@ export default {
                 result = formatBigIntToBase(decimalValue, toBase);
 
                 const embed = successEmbed(
-                    '🔄 Base Conversion Result',
+                    ' Base Conversion Result',
                     `**From ${fromName} (${fromBase}):** \`${fromPrefix}${cleanNumber}\`\n` +
                     `**To ${toName} (${toBase}):** \`${toPrefix}${result}\`\n` +
                     `**Decimal:** \`${decimalValue.toLocaleString()}\``
@@ -219,7 +219,7 @@ export default {
             }
 
             const embed = successEmbed(
-                '🔄 Base Conversion Results',
+                ' Base Conversion Results',
                 description
             );
             embed.setColor(getColor('primary'));

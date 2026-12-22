@@ -315,11 +315,16 @@ const pinTicketHandler = {
         return;
       }
 
-      const hasPingEmoji = channel.name.startsWith('📌');
-      
-      if (hasPingEmoji) {
-        
-        const newName = channel.name.replace(/^📌\s*/, '');
+      const pinPrefix = 'pinned-';
+      const legacyPinPrefix = /^\u{1F4CC}\s*/u;
+      const isLegacyPinned = legacyPinPrefix.test(channel.name);
+      const isPinned = channel.name.startsWith(pinPrefix) || isLegacyPinned;
+      const unpinnedName = channel.name.startsWith(pinPrefix)
+        ? channel.name.slice(pinPrefix.length)
+        : channel.name.replace(legacyPinPrefix, '').trim();
+
+      if (isPinned) {
+        const newName = unpinnedName;
         await channel.edit({
           name: newName,
           position: 999 
@@ -327,9 +332,9 @@ const pinTicketHandler = {
 
         await interaction.editReply({
           embeds: [createEmbed({
-            title: '📌 Ticket Unpinned',
+            title: 'Ticket Unpinned',
             description: 'This ticket has been unpinned and moved back to normal position.',
-            color: 0x95A5A6
+            color: '#808080'
           })],
           flags: MessageFlags.Ephemeral
         });
@@ -342,7 +347,7 @@ const pinTicketHandler = {
         });
       } else {
         
-        const pinnedName = `📌 ${channel.name}`;
+        const pinnedName = `${pinPrefix}${channel.name}`.slice(0, 100);
         await channel.edit({
           name: pinnedName,
           position: 0 
@@ -350,9 +355,9 @@ const pinTicketHandler = {
 
         await interaction.editReply({
           embeds: [createEmbed({
-            title: '📌 Ticket Pinned',
+            title: 'Ticket Pinned',
             description: 'This ticket has been pinned to the top of the category.',
-            color: 0x3498db
+            color: '#666666'
           })],
           flags: MessageFlags.Ephemeral
         });
@@ -369,14 +374,14 @@ const pinTicketHandler = {
         client: interaction.client,
         guildId: interaction.guildId,
         event: {
-          type: hasPingEmoji ? 'unpin' : 'pin',
+          type: isPinned ? 'unpin' : 'pin',
           ticketId: channel.id,
           ticketNumber: channel.name.replace(/[^0-9]/g, ''),
           userId: interaction.user.id,
           executorId: interaction.user.id,
           metadata: {
-            isPinned: !hasPingEmoji,
-            newChannelName: hasPingEmoji ? channel.name.replace(/^📌\s*/, '') : `📌 ${channel.name}`
+            isPinned: !isPinned,
+            newChannelName: isPinned ? unpinnedName : pinnedName
           }
         }
       });

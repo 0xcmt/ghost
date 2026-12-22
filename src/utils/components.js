@@ -8,13 +8,11 @@ export function getConfirmationButtons(customIdPrefix = 'confirm') {
         new ButtonBuilder()
             .setCustomId(`${customIdPrefix}_yes`)
             .setLabel('Confirm')
-            .setStyle(ButtonStyle.Success)
-            .setEmoji('✅'),
+            .setStyle(ButtonStyle.Secondary),
         new ButtonBuilder()
             .setCustomId(`${customIdPrefix}_no`)
             .setLabel('Cancel')
-            .setStyle(ButtonStyle.Danger)
-            .setEmoji('❌')
+            .setStyle(ButtonStyle.Secondary)
     );
 }
 
@@ -22,12 +20,12 @@ export function getPaginationRow(customIdPrefix = 'page', currentPage = 1, total
     return new ActionRowBuilder().addComponents(
         new ButtonBuilder()
             .setCustomId(`${customIdPrefix}_first`)
-            .setLabel('⏮️')
+            .setLabel('First')
             .setStyle(ButtonStyle.Secondary)
             .setDisabled(currentPage === 1),
         new ButtonBuilder()
             .setCustomId(`${customIdPrefix}_prev`)
-            .setLabel('◀️')
+            .setLabel('Previous')
             .setStyle(ButtonStyle.Secondary)
             .setDisabled(currentPage === 1),
         new ButtonBuilder()
@@ -37,12 +35,12 @@ export function getPaginationRow(customIdPrefix = 'page', currentPage = 1, total
             .setDisabled(true),
         new ButtonBuilder()
             .setCustomId(`${customIdPrefix}_next`)
-            .setLabel('▶️')
+            .setLabel('Next')
             .setStyle(ButtonStyle.Secondary)
             .setDisabled(currentPage >= totalPages),
         new ButtonBuilder()
             .setCustomId(`${customIdPrefix}_last`)
-            .setLabel('⏭️')
+            .setLabel('Last')
             .setStyle(ButtonStyle.Secondary)
             .setDisabled(currentPage >= totalPages)
     );
@@ -59,7 +57,7 @@ export function createSelectMenu(customId, placeholder, options = [], min = 1, m
     );
 }
 
-export function createButton(customId, label, style = 'primary', emoji = null, disabled = false) {
+export function createButton(customId, label, style = 'primary', disabled = false) {
     
     if (!customId || typeof customId !== 'string' || customId.length === 0) {
         throw new Error('customId must be a non-empty string');
@@ -72,7 +70,7 @@ export function createButton(customId, label, style = 'primary', emoji = null, d
     const validLabel = label.substring(0, 80);
 
     const normalizedStyle = style.charAt(0).toUpperCase() + style.slice(1).toLowerCase();
-    const buttonStyle = ButtonStyle[normalizedStyle] || ButtonStyle.Primary;
+    const buttonStyle = ButtonStyle[normalizedStyle] || ButtonStyle.Secondary;
     
     const button = new ButtonBuilder()
         .setCustomId(validCustomId)
@@ -80,18 +78,10 @@ export function createButton(customId, label, style = 'primary', emoji = null, d
         .setStyle(buttonStyle)
         .setDisabled(disabled === true);
     
-    if (emoji && typeof emoji === 'string' && emoji.length > 0) {
-        try {
-            button.setEmoji(emoji);
-        } catch (error) {
-            
-        }
-    }
-    
     return button;
 }
 
-export function createLinkButton(label, url, emoji = null) {
+export function createLinkButton(label, url) {
     
     if (!label || typeof label !== 'string') {
         throw new Error('label must be a non-empty string');
@@ -106,14 +96,6 @@ export function createLinkButton(label, url, emoji = null) {
         .setLabel(validLabel)
         .setURL(url)
         .setStyle(ButtonStyle.Link);
-    
-    if (emoji && typeof emoji === 'string' && emoji.length > 0) {
-        try {
-            button.setEmoji(emoji);
-        } catch (error) {
-            
-        }
-    }
     
     return button;
 }
@@ -130,13 +112,12 @@ export function createButtonRow(buttons) {
         
         try {
             if (button.url) {
-                row.addComponents(createLinkButton(button.label, button.url, button.emoji));
+                row.addComponents(createLinkButton(button.label, button.url));
             } else {
                 row.addComponents(createButton(
                     button.customId,
                     button.label,
                     button.style || 'primary',
-                    button.emoji,
                     button.disabled || false
                 ));
             }

@@ -109,7 +109,7 @@ export default {
                 guildId: interaction.guildId,
                 commandName: 'ticket'
             });
-            return await replyUserError(interaction, { type: ErrorTypes.PERMISSION, message: 'You need the `Manage Channels` permission for this action.' });
+            return await replyUserError(interaction, { type: ErrorTypes.PERMISSION, message: 'You need the`Manage Channels` permission for this action.' });
         }
 
         const subcommand = interaction.options.getSubcommand();
@@ -146,8 +146,8 @@ description: panelMessage,
                 new ButtonBuilder()
                     .setCustomId("create_ticket")
 .setLabel(buttonLabel)
-                    .setStyle(ButtonStyle.Primary)
-                    .setEmoji("📩"),
+                    .setStyle(ButtonStyle.Secondary)
+                    ,
             );
 
             try {

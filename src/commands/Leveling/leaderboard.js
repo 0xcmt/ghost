@@ -20,7 +20,7 @@ export default {
       await InteractionHelper.safeEditReply(interaction, {
         embeds: [
           new EmbedBuilder()
-            .setColor('#f1c40f')
+            .setColor('#A6A6A6')
             .setDescription('The leveling system is currently disabled on this server.')
         ],
         flags: MessageFlags.Ephemeral
@@ -40,7 +40,7 @@ export default {
 
     const embed = new EmbedBuilder()
       .setTitle('Level Leaderboard')
-      .setColor('#2ecc71')
+      .setColor('#D9D9D9')
       .setDescription("Top 10 most active members in this server:")
       .setTimestamp();
 
@@ -52,9 +52,9 @@ export default {
           const xpForNextLevel = getXpForLevel(user.level + 1);
 
           let rankPrefix = `${index + 1}.`;
-          if (index === 0) rankPrefix = '🥇';
-          else if (index === 1) rankPrefix = '🥈';
-          else if (index === 2) rankPrefix = '🥉';
+          if (index === 0) rankPrefix = '';
+          else if (index === 1) rankPrefix = '';
+          else if (index === 2) rankPrefix = '';
           else rankPrefix = `**${index + 1}.**`;
 
           return `${rankPrefix} ${userMention} - Level ${user.level} (${user.xp}/${xpForNextLevel} XP)`;

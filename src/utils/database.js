@@ -347,7 +347,7 @@ function normalizeWelcomeConfig(raw = {}) {
     const leaveMessage = base.leaveMessage ?? "{user.tag} has left the server.";
 
     const welcomeEmbed = base.welcomeEmbed ?? {
-        title: "🎉 Welcome!",
+        title: "Welcome!",
         description: "Welcome {user} to {server}!",
         color: getColor("success"),
         thumbnail: true,
@@ -355,7 +355,7 @@ function normalizeWelcomeConfig(raw = {}) {
     };
 
     const leaveEmbed = base.leaveEmbed ?? {
-        title: "👋 Goodbye",
+        title: "Goodbye",
         description: "{user.tag} has left the server.",
         color: getColor("error"),
         thumbnail: true,

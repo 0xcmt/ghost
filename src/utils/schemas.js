@@ -69,7 +69,6 @@ export const GuildConfigSchema = z
     dmOnClose: z.boolean().optional(),
     reportChannelId: z.string().nullable().optional(),
     birthdayChannelId: z.string().nullable().optional(),
-    premiumRoleId: z.string().nullable().optional(),
     logIgnore: LogIgnoreSchema.optional(),
     disabledCommands: z.record(z.boolean()).optional(),
     disabledCategories: z.record(z.boolean()).optional(),
@@ -77,26 +76,6 @@ export const GuildConfigSchema = z
     ticketLogging: TicketLoggingSchema.optional(),
     enableLogging: z.boolean().optional(),
     verification: VerificationConfigSchema
-  })
-  .passthrough();
-
-export const EconomyDataSchema = z
-  .object({
-    wallet: z.number().nonnegative().default(0),
-    bank: z.number().nonnegative().default(0),
-    bankLevel: z.number().int().nonnegative().default(0),
-    dailyStreak: z.number().int().nonnegative().default(0),
-    lastDaily: z.number().int().nonnegative().default(0),
-    lastWeekly: z.number().int().nonnegative().default(0),
-    lastWork: z.number().int().nonnegative().default(0),
-    lastCrime: z.number().int().nonnegative().default(0),
-    lastRob: z.number().int().nonnegative().default(0),
-    lastDeposit: z.number().int().nonnegative().default(0),
-    lastWithdraw: z.number().int().nonnegative().default(0),
-    xp: z.number().int().nonnegative().default(0),
-    level: z.number().int().nonnegative().default(1),
-    inventory: z.record(z.any()).default({}),
-    cooldowns: z.record(z.number().int().nonnegative()).default({})
   })
   .passthrough();
 
@@ -200,13 +179,6 @@ export function normalizeGuildConfig(raw, defaults = {}) {
   });
 
   return stripLegacyLoggingFields(normalized);
-}
-
-export function normalizeEconomyData(raw, defaults = {}) {
-  const base = typeof raw === 'object' && raw !== null ? raw : {};
-  const merged = { ...defaults, ...base };
-  const parsed = EconomyDataSchema.safeParse(merged);
-  return parsed.success ? parsed.data : { ...defaults, ...base };
 }
 
 export function validateGuildConfigOrThrow(rawConfig, context = {}) {

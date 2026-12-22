@@ -53,7 +53,7 @@ export const giveawayJoinHandler = {
                 const userId = interaction.user.id;
 
                 if (participants.includes(userId)) {
-                    return replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'You have already entered this giveaway! 🎉' });
+                    return replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: 'You have already entered this giveaway!' });
                 }
 
                 participants.push(userId);
@@ -74,7 +74,7 @@ export const giveawayJoinHandler = {
                 await interaction.reply({
                     embeds: [
                         successEmbed(
-                            'Success! You have entered the giveaway! 🎉',
+                            'Success! You have entered the giveaway! ',
                             `Good luck! There are now ${participants.length} entry/entries.`
                         )
                     ],
@@ -148,7 +148,7 @@ export const giveawayEndHandler = {
             const updatedRow = createGiveawayButtons(true);
 
             await interaction.message.edit({
-                content: '🎉 **GIVEAWAY ENDED** 🎉',
+                content: '**GIVEAWAY ENDED** ',
                 embeds: [updatedEmbed],
                 components: [updatedRow]
             });
@@ -164,19 +164,19 @@ export const giveawayEndHandler = {
                         userId: interaction.user.id,
                         fields: [
                             {
-                                name: '🎁 Prize',
+                                name: 'Prize',
                                 value: giveaway.prize || 'Mystery Prize!',
                                 inline: true
                             },
                             {
-                                name: '🏆 Winners',
+                                name: 'Winners',
                                 value: winners.length > 0 
                                     ? winners.map(id => `<@${id}>`).join(', ')
                                     : 'No valid entries',
                                 inline: false
                             },
                             {
-                                name: '👥 Total Entries',
+                                name: 'Total Entries',
                                 value: participants.length.toString(),
                                 inline: true
                             }
@@ -190,7 +190,7 @@ export const giveawayEndHandler = {
             await interaction.reply({
                 embeds: [
                     successEmbed(
-                        `Giveaway Ended ✅`,
+                        `Giveaway Ended `,
                         `The giveaway has been ended and ${winners.length} winner(s) have been selected!`
                     )
                 ],
@@ -272,7 +272,7 @@ export const giveawayRerollHandler = {
             const updatedRow = createGiveawayButtons(true);
 
             await interaction.message.edit({
-                content: '🔄 **GIVEAWAY REROLLED** 🔄',
+                content: '**GIVEAWAY REROLLED** ',
                 embeds: [updatedEmbed],
                 components: [updatedRow]
             });
@@ -288,17 +288,17 @@ export const giveawayRerollHandler = {
                         userId: interaction.user.id,
                         fields: [
                             {
-                                name: '🎁 Prize',
+                                name: 'Prize',
                                 value: giveaway.prize || 'Mystery Prize!',
                                 inline: true
                             },
                             {
-                                name: '🏆 New Winners',
+                                name: 'New Winners',
                                 value: newWinners.map(id => `<@${id}>`).join(', '),
                                 inline: false
                             },
                             {
-                                name: '👥 Total Entries',
+                                name: 'Total Entries',
                                 value: participants.length.toString(),
                                 inline: true
                             }
@@ -312,7 +312,7 @@ export const giveawayRerollHandler = {
             await interaction.reply({
                 embeds: [
                     successEmbed(
-                        'Giveaway Rerolled ✅',
+                        'Giveaway Rerolled ',
                         `New winner(s) have been selected!`
                     )
                 ],
@@ -367,7 +367,7 @@ export const giveawayViewHandler = {
             await interaction.reply({
                 embeds: [
                     successEmbed(
-                        `Winners for ${giveaway.prize || 'this giveaway'} 🎉`,
+                        `Winners for ${giveaway.prize || 'this giveaway'} `,
                         winnerMentions
                     )
                 ],

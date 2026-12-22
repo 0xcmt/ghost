@@ -15,7 +15,7 @@ export default {
 
         if (!birthdayData) {
             const embed = new EmbedBuilder()
-                .setColor(0xFF0000)
+                .setColor('#595959')
                 .setTitle('No Birthday Found')
                 .setDescription(targetUser.id === interaction.user.id 
                     ? "You haven't set your birthday yet. Use `/birthday set` to add it!"
@@ -26,7 +26,7 @@ export default {
         }
 
         const embed = new EmbedBuilder()
-            .setColor(0x00FF00)
+            .setColor('#D9D9D9')
             .setTitle('Birthday Information')
             .setDescription(`**Date:** ${birthdayData.monthName} ${birthdayData.day}\n**User:** ${targetUser.toString()}`);
 

@@ -14,31 +14,9 @@ const BACK_BUTTON_ID = "help-back-to-main";
 const ALL_COMMANDS_ID = "help-all-commands";
 const PAGINATION_PREFIX = "help-page";
 const CATEGORY_SELECT_ID = "help-category-select";
-const FOOTER_TEXT = "Made with ❤️";
+const FOOTER_TEXT = "Simon \"Ghost\" Riley";
 const SUBCOMMAND_TYPE = 1;
 const SUBCOMMAND_GROUP_TYPE = 2;
-
-const CATEGORY_ICONS = {
-    Core: "ℹ️",
-    Moderation: "🛡️",
-    Economy: "💰",
-    Music: "🎵",
-    Fun: "🎮",
-    Leveling: "📊",
-    Utility: "🔧",
-    Ticket: "🎫",
-    Welcome: "👋",
-    Giveaway: "🎉",
-    Counter: "🔢",
-    Tools: "🛠️",
-    Search: "🔍",
-    "Reaction Roles": "🎭",
-    Community: "👥",
-    Birthday: "🎂",
-    "Join To Create": "🔌",
-    Verification: "✅",
-    Config: "⚙️",
-};
 
 function formatCategoryName(rawCategory) {
     return rawCategory
@@ -122,8 +100,6 @@ function normalizeCommandData(command) {
 
 async function createCategoryCommandsMenu(category, client) {
     const categoryName = formatCategoryName(category);
-    const icon = CATEGORY_ICONS[categoryName] || "🔍";
-
     const categoryCommands = [];
 
     try {
@@ -170,7 +146,7 @@ async function createCategoryCommandsMenu(category, client) {
     }
 
     const embed = createEmbed({
-        title: `${icon} ${categoryName} Commands`,
+        title: `${categoryName} Commands`,
         description: categoryCommands.length > 0
             ? `Click any command mention below to use it.`
             : `No commands found in the **${categoryName}** category.`
@@ -226,7 +202,6 @@ async function createCategoryCommandsMenu(category, client) {
         BACK_BUTTON_ID,
         "Back",
         "primary",
-        "⬅️",
         false,
     );
 
@@ -307,7 +282,7 @@ export async function createAllCommandsMenu(page = 1, client) {
     const pageCommands = allCommands.slice(startIndex, endIndex);
 
     const embed = createEmbed({
-        title: "📋 All Commands",
+        title: "All Commands",
         description: `Browse every available command in one list. Use the page buttons below to move through the full set.`
     });
 
@@ -356,7 +331,6 @@ export async function createAllCommandsMenu(page = 1, client) {
         BACK_BUTTON_ID,
         "Back",
         "primary",
-        "⬅️",
         false,
     );
 

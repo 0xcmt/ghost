@@ -4,7 +4,6 @@ import { getGuildConfig, updateGuildConfig } from './config/guildConfig.js';
 import {
   normalizeCategoryKey,
   formatCategoryName,
-  getCategoryIcon,
   PROTECTED_COMMANDS,
 } from '../config/commands/commandCategories.js';
 
@@ -42,7 +41,6 @@ export function buildCommandRegistry(client) {
         key: categoryKey,
         folder: category,
         displayName: formatCategoryName(category),
-        icon: getCategoryIcon(category),
         commands: [],
       });
     }

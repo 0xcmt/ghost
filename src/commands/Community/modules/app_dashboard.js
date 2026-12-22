@@ -85,32 +85,32 @@ function buildSelectMenu(guildId) {
                 .setLabel('Log Channel')
                 .setDescription('Set the channel where new applications are logged')
                 .setValue('log_channel')
-                .setEmoji('📢'),
+                ,
             new StringSelectMenuOptionBuilder()
                 .setLabel('Manager Roles')
                 .setDescription('Add or remove a role that can manage applications')
                 .setValue('manager_role')
-                .setEmoji('🛡️'),
+                ,
             new StringSelectMenuOptionBuilder()
                 .setLabel('Edit Questions')
                 .setDescription('Customise the questions shown on the application form')
                 .setValue('questions')
-                .setEmoji('📝'),
+                ,
             new StringSelectMenuOptionBuilder()
                 .setLabel('Add Application Role')
                 .setDescription('Add a role that members can apply for')
                 .setValue('role_add')
-                .setEmoji('➕'),
+                ,
             new StringSelectMenuOptionBuilder()
                 .setLabel('Remove Application Role')
                 .setDescription('Remove a role from the applications list')
                 .setValue('role_remove')
-                .setEmoji('➖'),
+                ,
             new StringSelectMenuOptionBuilder()
                 .setLabel('Retention Period')
                 .setDescription('Set how long pending and reviewed applications are kept')
                 .setValue('retention')
-                .setEmoji('🗑️'),
+                ,
         );
 }
 
@@ -120,7 +120,7 @@ function buildButtonRow(settings, guildId, disabled = false) {
         new ButtonBuilder()
             .setCustomId(`app_cfg_toggle_${guildId}`)
             .setLabel('Applications')
-            .setStyle(systemOn ? ButtonStyle.Success : ButtonStyle.Danger)
+            .setStyle(ButtonStyle.Secondary)
             .setDisabled(disabled),
     );
 }
@@ -205,7 +205,7 @@ async function showApplicationSelector(interaction, roles, settings, guildId, cl
                     .setLabel(role.name)
                     .setDescription(`Configure the ${role.name} application`)
                     .setValue(role.roleId)
-                    .setEmoji('📋'),
+                    ,
             ),
         );
 
@@ -285,7 +285,7 @@ async function showApplicationDashboard(rootInteraction, selectedRole, settings,
         : '`None configured`';
 
     const embed = new EmbedBuilder()
-        .setTitle('📋 Application Dashboard')
+        .setTitle('Application Dashboard')
         .setDescription(`Configuration for **${selectedRole.name}**`)
         .setColor(isEnabled ? getColor('success') : getColor('error'))
         .addFields(
@@ -296,7 +296,7 @@ async function showApplicationDashboard(rootInteraction, selectedRole, settings,
             },
             { 
                 name: 'Application Status', 
-                value: isEnabled ? '✅ **Enabled**' : '❌ **Disabled**', 
+                value: isEnabled ? ' **Enabled**' : ' **Disabled**',
                 inline: true 
             },
             { name: '\u200B', value: '\u200B', inline: true },
@@ -330,12 +330,12 @@ async function showApplicationDashboard(rootInteraction, selectedRole, settings,
         new ButtonBuilder()
             .setCustomId(`app_toggle_${selectedRole.roleId}`)
             .setLabel(isEnabled ? 'Disable Application' : 'Enable Application')
-            .setStyle(isEnabled ? ButtonStyle.Danger : ButtonStyle.Success),
+            .setStyle(ButtonStyle.Secondary),
         new ButtonBuilder()
             .setCustomId(`app_delete_${selectedRole.roleId}`)
             .setLabel('Delete Application')
-            .setStyle(ButtonStyle.Danger)
-            .setEmoji('🗑️'),
+            .setStyle(ButtonStyle.Secondary)
+            ,
     );
 
     const menuRow = new ActionRowBuilder().addComponents(configMenu);
@@ -450,7 +450,7 @@ function setupCollectors(interaction, settings, roles, guildId, client, selected
 
                 await toggleInteraction.followUp({
                     embeds: [successEmbed(
-                        wasEnabled ? '🔴 Applications Disabled' : '🟢 Applications Enabled',
+                        wasEnabled ? ' Applications Disabled' : ' Applications Enabled',
                         `The applications system is now **${wasEnabled ? 'disabled' : 'enabled'}**.\n\n${
                             wasEnabled 
                                 ? 'Members will no longer be able to apply for roles.' 
@@ -503,7 +503,7 @@ function setupCollectors(interaction, settings, roles, guildId, client, selected
                 .setTitle('Confirm Application Deletion');
 
             const deleteWarningText = new TextDisplayBuilder()
-                .setContent(`⚠️ You are about to permanently delete **${appNameForDelete}**. All stored applications and settings for this role will be removed and cannot be recovered.`);
+                .setContent(` You are about to permanently delete **${appNameForDelete}**. All stored applications and settings for this role will be removed and cannot be recovered.`);
 
             const deleteCheckbox = new CheckboxBuilder()
                 .setCustomId('confirm_delete')
@@ -610,7 +610,7 @@ function setupCollectors(interaction, settings, roles, guildId, client, selected
 
                 await toggleInteraction.followUp({
                     embeds: [successEmbed(
-                        wasEnabled ? '🔴 Application Disabled' : '🟢 Application Enabled',
+                        wasEnabled ? ' Application Disabled' : ' Application Enabled',
                         `The **${updatedRole.name}** application is now **${wasEnabled ? 'disabled' : 'enabled'}**.\n\n${
                             wasEnabled 
                                 ? 'This application will no longer appear in `/apply submit` options.' 
@@ -654,22 +654,22 @@ function buildApplicationSelectMenu(guildId, roleId) {
                 .setLabel('Log Channel')
                 .setDescription('Set the channel where applications are logged')
                 .setValue('log_channel')
-                .setEmoji('📢'),
+                ,
             new StringSelectMenuOptionBuilder()
                 .setLabel('Manager Roles')
                 .setDescription('Add or remove a role that can manage applications')
                 .setValue('manager_role')
-                .setEmoji('🛡️'),
+                ,
             new StringSelectMenuOptionBuilder()
                 .setLabel('Edit Questions')
                 .setDescription('Customise the questions shown on the application form')
                 .setValue('questions')
-                .setEmoji('📝'),
+                ,
             new StringSelectMenuOptionBuilder()
                 .setLabel('Retention Period')
                 .setDescription('Set how long pending and reviewed applications are kept')
                 .setValue('retention')
-                .setEmoji('🗑️'),
+                ,
         );
 }
 
@@ -892,7 +892,7 @@ async function handleQuestions(selectInteraction, rootInteraction, settings, rol
     await submitted.reply({
         embeds: [
             successEmbed(
-                '✅ Questions Updated',
+                ' Questions Updated',
                 `${newQuestions.length} question${newQuestions.length !== 1 ? 's' : ''} saved.`,
             ),
         ],
@@ -1102,7 +1102,7 @@ async function handleRetention(selectInteraction, rootInteraction, settings, rol
     await submitted.reply({
         embeds: [
             successEmbed(
-                '✅ Retention Updated',
+                ' Retention Updated',
                 `Pending applications will be kept for **${pendingDays} days**.\nReviewed applications will be kept for **${reviewedDays} days**.`,
             ),
         ],
@@ -1139,7 +1139,7 @@ async function handleDeleteApplication(confirmSubmit, selectedRoleId, guildId, r
         await confirmSubmit.reply({
             embeds: [
                 successEmbed(
-                    '🗑️ Application Deleted',
+                    ' Application Deleted',
                     `The application for <@&${selectedRoleId}> (**${deletedRole.name}**) has been permanently deleted.\n\n` +
                     `Deleted: **${applicationsToDelete.length}** application${applicationsToDelete.length !== 1 ? 's' : ''}`,
                 ),

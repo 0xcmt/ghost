@@ -31,19 +31,6 @@ export const DASHBOARD_CATEGORIES = [
   'report',
 ];
 
-const DASHBOARD_CATEGORY_EMOJIS = {
-  moderation: '🔨',
-  message: '✉️',
-  role: '🏷️',
-  member: '👥',
-  leveling: '📈',
-  reactionrole: '🎭',
-  giveaway: '🎁',
-  counter: '📊',
-  application: '📝',
-  report: '🚨',
-};
-
 export const DASHBOARD_CATEGORY_LABELS = {
   moderation: 'Moderation',
   message: 'Messages',
@@ -72,13 +59,12 @@ function createCategoryToggleButtons(enabledEvents = {}, loggingEnabled = false)
       ? true
       : categoryEvents.every((t) => enabledEvents[t] !== false);
     const isEnabled = loggingEnabled && !wildcardDisabled && allEnabled;
-    const emoji = DASHBOARD_CATEGORY_EMOJIS[category] || '📌';
     const label = DASHBOARD_CATEGORY_LABELS[category] || category;
 
     return new ButtonBuilder()
       .setCustomId(`log_dash_toggle:${category}.*`)
-      .setLabel(`${emoji} ${label}`)
-      .setStyle(isEnabled ? ButtonStyle.Success : ButtonStyle.Danger);
+      .setLabel(label)
+      .setStyle(ButtonStyle.Secondary);
   });
 
   const rows = [];
@@ -98,39 +84,39 @@ export function createLoggingMainMenuSelect() {
           .setLabel('Set Audit Log Channel')
           .setDescription('Moderation, messages, members, roles, etc.')
           .setValue('set:audit')
-          .setEmoji('🧾'),
+          ,
         new StringSelectMenuOptionBuilder()
           .setLabel('Set Applications Channel')
           .setDescription('New applications and review updates')
           .setValue('set:applications')
-          .setEmoji('📝'),
+          ,
         new StringSelectMenuOptionBuilder()
           .setLabel('Set Reports Channel')
           .setDescription('User reports filed via /report')
           .setValue('set:reports')
-          .setEmoji('🚨'),
+          ,
         new StringSelectMenuOptionBuilder()
           .setLabel('Clear Audit Channel')
           .setValue('clear:audit')
-          .setEmoji('🗑️'),
+          ,
         new StringSelectMenuOptionBuilder()
           .setLabel('Clear Applications Channel')
           .setValue('clear:applications')
-          .setEmoji('🗑️'),
+          ,
         new StringSelectMenuOptionBuilder()
           .setLabel('Clear Reports Channel')
           .setValue('clear:reports')
-          .setEmoji('🗑️'),
+          ,
         new StringSelectMenuOptionBuilder()
           .setLabel('Event Categories')
           .setDescription('Toggle which log types are sent')
           .setValue('view:categories')
-          .setEmoji('📋'),
+          ,
         new StringSelectMenuOptionBuilder()
           .setLabel('Manage Ignore Filters')
           .setDescription('Skip logs from specific users or channels')
           .setValue('view:filters')
-          .setEmoji('🔇'),
+          ,
       ),
   );
 }
@@ -140,11 +126,11 @@ export function createLoggingMainActionRow(loggingEnabled = false) {
     new ButtonBuilder()
       .setCustomId('log_dash_toggle:audit_enabled')
       .setLabel('Audit Logging')
-      .setStyle(loggingEnabled ? ButtonStyle.Success : ButtonStyle.Danger),
+      .setStyle(ButtonStyle.Secondary),
     new ButtonBuilder()
       .setCustomId('log_dash_refresh')
       .setLabel('Refresh')
-      .setStyle(ButtonStyle.Primary),
+      .setStyle(ButtonStyle.Secondary),
   );
 }
 
@@ -167,7 +153,7 @@ export function createLoggingCategoryViewComponents(enabledEvents, loggingEnable
     new ButtonBuilder()
       .setCustomId('log_dash_refresh')
       .setLabel('Refresh')
-      .setStyle(ButtonStyle.Primary),
+      .setStyle(ButtonStyle.Secondary),
   );
 
   return [...categoryRows, actionRow];
@@ -180,15 +166,15 @@ export function createLoggingFilterComponents() {
       new ButtonBuilder()
         .setCustomId('log_dash_add_filter:user')
         .setLabel('Add User Filter')
-        .setStyle(ButtonStyle.Primary),
+        .setStyle(ButtonStyle.Secondary),
       new ButtonBuilder()
         .setCustomId('log_dash_add_filter:channel')
         .setLabel('Add Channel Filter')
-        .setStyle(ButtonStyle.Primary),
+        .setStyle(ButtonStyle.Secondary),
       new ButtonBuilder()
         .setCustomId('log_dash_remove_filter')
         .setLabel('Remove Filter')
-        .setStyle(ButtonStyle.Danger),
+        .setStyle(ButtonStyle.Secondary),
     ),
   ];
 }

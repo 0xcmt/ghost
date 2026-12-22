@@ -36,7 +36,7 @@ export const counterDeleteActionHandler = {
       if (action === 'cancel') {
         await interaction.editReply({
           embeds: [createEmbed({
-            title: '❌ Cancelled',
+            title: 'Cancelled',
             description: 'Counter deletion cancelled.',
             color: 'error'
           })],

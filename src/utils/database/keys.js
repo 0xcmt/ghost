@@ -124,6 +124,10 @@ export function getGiveawayLockKey(messageId) {
     return `giveaway:lock:${messageId}`;
 }
 
+export function getPollKey(scopeId, pollId) {
+    return `poll:${scopeId}:${pollId}`;
+}
+
 /**
  * Legacy key patterns mapped to canonical builders.
  * Used by migration script and read-time fallback.

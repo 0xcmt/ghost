@@ -26,7 +26,7 @@ export function getCategoryStatus(enabledEvents, category, auditEnabled) {
 async function formatChannelMention(guild, id) {
   if (!id) return '`Not configured`';
   const channel = guild.channels.cache.get(id) ?? await guild.channels.fetch(id).catch(() => null);
-  return channel ? channel.toString() : `⚠️ Missing (${id})`;
+  return channel ? channel.toString() : ` Missing (${id})`;
 }
 
 function countEnabledCategories(enabledEvents, auditEnabled) {
@@ -53,13 +53,13 @@ export async function buildLoggingDashboardView(interaction, client) {
   const { enabled: enabledCount, total } = countEnabledCategories(loggingStatus.enabledEvents, auditEnabled);
 
   const embed = new EmbedBuilder()
-    .setTitle('📝 Logging Dashboard')
+    .setTitle('Logging Dashboard')
     .setDescription(`Manage server logging for **${interaction.guild.name}**. Use the menu below to configure channels, categories, and filters.`)
     .setColor(auditEnabled ? getColor('success') : getColor('warning'))
     .addFields(
       {
         name: 'Logging Status',
-        value: auditEnabled ? '✅ Enabled' : '❌ Disabled',
+        value: auditEnabled ? ' Enabled' : ' Disabled',
         inline: true,
       },
       {
@@ -104,15 +104,15 @@ export async function buildLoggingCategoriesView(interaction, client) {
   const categoryLines = DASHBOARD_CATEGORIES.map((key) => {
     const on = getCategoryStatus(loggingStatus.enabledEvents, key, auditEnabled);
     const label = DASHBOARD_CATEGORY_LABELS[key] || key;
-    return `${on ? '✅' : '❌'} ${label}`;
+    return `${on ? '' : ''} ${label}`;
   }).join('\n');
 
   const embed = new EmbedBuilder()
-    .setTitle('📋 Event Categories')
+    .setTitle('Event Categories')
     .setDescription(
       auditEnabled
         ? 'Toggle which types of events are logged to your audit channel.'
-        : '⚠️ Logging is disabled. Enable it from the main dashboard to send logs.',
+        : ' Logging is disabled. Enable it from the main dashboard to send logs.',
     )
     .setColor(getColor('info'))
     .addFields({ name: 'Category Status', value: categoryLines, inline: false })
@@ -136,7 +136,7 @@ export async function buildLoggingFilterView(interaction, client) {
     : '*No ignored channels*';
 
   const embed = new EmbedBuilder()
-    .setTitle('🔇 Log Ignore Filters')
+    .setTitle('Log Ignore Filters')
     .setDescription('Users and channels on this list will be skipped when sending audit logs.')
     .setColor(getColor('info'))
     .addFields(
@@ -151,11 +151,11 @@ export async function buildLoggingFilterView(interaction, client) {
 }
 
 export function isCategoriesView(interaction) {
-  return interaction.message?.embeds?.[0]?.title === '📋 Event Categories';
+  return interaction.message?.embeds?.[0]?.title === ' Event Categories';
 }
 
 export function isFilterView(interaction) {
-  return interaction.message?.embeds?.[0]?.title === '🔇 Log Ignore Filters';
+  return interaction.message?.embeds?.[0]?.title === ' Log Ignore Filters';
 }
 
 export async function refreshDashboardMessage(interaction, client) {

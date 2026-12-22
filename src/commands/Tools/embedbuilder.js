@@ -27,17 +27,12 @@ const MAX_FIELDS = 25;
 const IDLE_TIMEOUT = 900_000; 
 
 const COLOR_PRESETS = [
-    { label: 'Primary (Blue)',        value: '#336699', emoji: '' },
-    { label: 'Success (Green)',       value: '#57F287', emoji: '' },
-    { label: 'Error (Red)',           value: '#ED4245', emoji: '' },
-    { label: 'Warning (Yellow)',      value: '#FEE75C', emoji: '' },
-    { label: 'Info (Bright Blue)',    value: '#3498DB', emoji: '' },
-    { label: 'Blurple (Discord)',     value: '#5865F2', emoji: '' },
-    { label: 'Fuchsia',              value: '#EB459E', emoji: '' },
-    { label: 'Gold',                  value: '#F1C40F', emoji: '' },
-    { label: 'White',                 value: '#FFFFFF', emoji: '' },
-    { label: 'Dark',                  value: '#202225', emoji: '' },
-    { label: 'Custom Hex...',         value: '__custom__', emoji: '' },
+    { label: 'Black', value: '#111111' },
+    { label: 'Charcoal', value: '#2B2B2B' },
+    { label: 'Gray', value: '#808080' },
+    { label: 'Silver', value: '#BFBFBF' },
+    { label: 'White', value: '#FFFFFF' },
+    { label: 'Custom Hex', value: '__custom__' },
 ];
 
 function isValidUrl(str) {
@@ -114,9 +109,9 @@ function buildDashboardEmbed(state) {
         `**Color** › ${state.color ?`\`${state.color}\`` : '`Default`'}`,
         `**Author** › ${state.author?.name ?`\`${trunc(state.author.name, 30)}\`` : '`Not set`'}`,
         `**Footer** › ${state.footer?.text ?`\`${trunc(state.footer.text, 30)}\`` : '`Not set`'}`,
-        `**Thumbnail** › ${state.thumbnail ? '✅ Set' : '`Not set`'}`,
-        `**Image** › ${state.image ? '✅ Set' : '`Not set`'}`,
-        `**Timestamp** › ${state.timestamp ? '✅ Enabled' : '`Disabled`'}`,
+        `**Thumbnail** › ${state.thumbnail ? ' Set' : '`Not set`'}`,
+        `**Image** › ${state.image ? ' Set' : '`Not set`'}`,
+        `**Timestamp** › ${state.timestamp ? ' Enabled' : '`Disabled`'}`,
         `**Fields** › ${state.fields.length} / ${MAX_FIELDS}`,
     ];
 
@@ -132,48 +127,48 @@ function buildMainMenu(state) {
         new ButtonBuilder()
             .setCustomId('eb_main_edit_content')
             .setLabel('Edit Content')
-            .setStyle(ButtonStyle.Primary)
-            .setEmoji('✏️'),
+            .setStyle(ButtonStyle.Secondary)
+            ,
         new ButtonBuilder()
             .setCustomId('eb_main_set_color')
             .setLabel('Set Color')
             .setStyle(ButtonStyle.Secondary)
-            .setEmoji('🎨'),
+            ,
         new ButtonBuilder()
             .setCustomId('eb_main_set_images')
             .setLabel('Set Images')
             .setStyle(ButtonStyle.Secondary)
-            .setEmoji('🖼️'),
+            ,
         new ButtonBuilder()
             .setCustomId('eb_main_post_embed')
             .setLabel('Post Embed')
-            .setStyle(ButtonStyle.Success)
-            .setEmoji('📤'),
+            .setStyle(ButtonStyle.Secondary)
+            ,
     );
 
     const secondaryRow = new ActionRowBuilder().addComponents(
         new ButtonBuilder()
             .setCustomId('eb_main_add_field')
             .setLabel(`Add Field (${state.fields.length}/${MAX_FIELDS})`)
-            .setStyle(ButtonStyle.Primary)
-            .setEmoji('➕'),
+            .setStyle(ButtonStyle.Secondary)
+            ,
         new ButtonBuilder()
             .setCustomId('eb_main_edit_field')
             .setLabel('Edit Field')
             .setStyle(ButtonStyle.Secondary)
-            .setEmoji('📝')
+
             .setDisabled(state.fields.length === 0),
         new ButtonBuilder()
             .setCustomId('eb_main_remove_field')
             .setLabel('Remove Field')
-            .setStyle(ButtonStyle.Danger)
-            .setEmoji('➖')
+            .setStyle(ButtonStyle.Secondary)
+
             .setDisabled(state.fields.length === 0),
         new ButtonBuilder()
             .setCustomId('eb_main_toggle_timestamp')
             .setLabel(state.timestamp ? 'Disable Timestamp' : 'Enable Timestamp')
             .setStyle(ButtonStyle.Secondary)
-            .setEmoji('🕐'),
+            ,
     );
 
     const tertiaryRow = new ActionRowBuilder().addComponents(
@@ -181,18 +176,18 @@ function buildMainMenu(state) {
             .setCustomId('eb_main_reorder_fields')
             .setLabel('Reorder Fields')
             .setStyle(ButtonStyle.Secondary)
-            .setEmoji('↕️')
+
             .setDisabled(state.fields.length < 2),
         new ButtonBuilder()
             .setCustomId('eb_main_json_export')
             .setLabel('JSON / Raw Data')
             .setStyle(ButtonStyle.Secondary)
-            .setEmoji('📋'),
+            ,
         new ButtonBuilder()
             .setCustomId('eb_main_reset_all')
             .setLabel('Reset Everything')
-            .setStyle(ButtonStyle.Danger)
-            .setEmoji('🗑️'),
+            .setStyle(ButtonStyle.Secondary)
+            ,
     );
 
     return [primaryRow, secondaryRow, tertiaryRow];
@@ -263,7 +258,6 @@ async function handleSetColor(selectInteraction, rootInteraction, state) {
                 new StringSelectMenuOptionBuilder()
                     .setLabel(c.label)
                     .setValue(c.value)
-                    .setEmoji(c.emoji)
                     .setDescription(c.value !== '__custom__' ? c.value : 'Enter your own #RRGGBB value'),
             ),
         );
@@ -400,14 +394,14 @@ async function handleSetAuthor(selectInteraction, rootInteraction, state) {
     if (iconUrl && !isValidUrl(iconUrl)) {
         await replyUserError(submitted, {
             type: ErrorTypes.USER_INPUT,
-            message: 'Author icon URL must be a valid `https://` URL.',
+            message: 'Author icon URL must be a valid`https://` URL.',
         });
         return;
     }
     if (url && !isValidUrl(url)) {
         await replyUserError(submitted, {
             type: ErrorTypes.USER_INPUT,
-            message: 'Author link URL must be a valid `https://` URL.',
+            message: 'Author link URL must be a valid`https://` URL.',
         });
         return;
     }
@@ -462,7 +456,7 @@ async function handleSetFooter(selectInteraction, rootInteraction, state) {
     if (iconUrl && !isValidUrl(iconUrl)) {
         await replyUserError(submitted, {
             type: ErrorTypes.USER_INPUT,
-            message: 'Footer icon URL must be a valid `https://` URL.',
+            message: 'Footer icon URL must be a valid`https://` URL.',
         });
         return;
     }
@@ -484,22 +478,22 @@ async function handleSetImages(selectInteraction, rootInteraction, state) {
                 .setLabel('Set Thumbnail')
                 .setDescription('Small image displayed in the top-right corner')
                 .setValue('set_thumbnail')
-                .setEmoji('🖼️'),
+                ,
             new StringSelectMenuOptionBuilder()
                 .setLabel('Set Large Image')
                 .setDescription('Full-width banner image at the bottom')
                 .setValue('set_image')
-                .setEmoji('📸'),
+                ,
             new StringSelectMenuOptionBuilder()
                 .setLabel('Clear Thumbnail')
                 .setDescription('Remove the current thumbnail')
                 .setValue('clear_thumbnail')
-                .setEmoji('🗑️'),
+                ,
             new StringSelectMenuOptionBuilder()
                 .setLabel('Clear Large Image')
                 .setDescription('Remove the current large image')
                 .setValue('clear_image')
-                .setEmoji('🗑️'),
+                ,
         );
 
     await selectInteraction.followUp({
@@ -576,7 +570,7 @@ async function handleSetImages(selectInteraction, rootInteraction, state) {
         if (!isValidUrl(url)) {
             await replyUserError(submitted, {
                 type: ErrorTypes.USER_INPUT,
-                message: 'Image URL must be a valid `https://` link to a publicly accessible image.',
+                message: 'Image URL must be a valid`https://` link to a publicly accessible image.',
             });
             return;
         }
@@ -678,7 +672,7 @@ async function handleEditField(selectInteraction, rootInteraction, state) {
                         `${f.value.substring(0, 80)}${f.value.length > 80 ? '…' : ''} · ${f.inline ? 'Inline' : 'Block'}`,
                     )
                     .setValue(String(i))
-                    .setEmoji('📝'),
+                    ,
             ),
         );
 
@@ -795,7 +789,7 @@ async function handleRemoveField(selectInteraction, rootInteraction, state) {
                         `${f.value.substring(0, 90)}${f.value.length > 90 ? '…' : ''}`,
                     )
                     .setValue(String(i))
-                    .setEmoji('➖'),
+                    ,
             ),
         );
 
@@ -840,7 +834,7 @@ async function handleReorderFields(selectInteraction, rootInteraction, state) {
                         `${f.value.substring(0, 90)}${f.value.length > 90 ? '…' : ''}`,
                     )
                     .setValue(String(i))
-                    .setEmoji('↕️'),
+                    ,
             ),
         );
 
@@ -870,15 +864,15 @@ async function handleReorderFields(selectInteraction, rootInteraction, state) {
         const upBtn = new ButtonBuilder()
             .setCustomId('eb_reorder_up')
             .setLabel('Move Up')
-            .setStyle(ButtonStyle.Primary)
-            .setEmoji('⬆️')
+            .setStyle(ButtonStyle.Secondary)
+
             .setDisabled(sourceIdx === 0);
 
         const downBtn = new ButtonBuilder()
             .setCustomId('eb_reorder_down')
             .setLabel('Move Down')
-            .setStyle(ButtonStyle.Primary)
-            .setEmoji('⬇️')
+            .setStyle(ButtonStyle.Secondary)
+
             .setDisabled(sourceIdx === state.fields.length - 1);
 
         const cancelBtn = new ButtonBuilder()

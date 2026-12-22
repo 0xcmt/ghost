@@ -5,11 +5,11 @@ import { getColor } from '../../../config/bot.js';
 import { logTicketFeedback } from '../../../utils/ticket/ticketLogging.js';
 
 const STAR_LABELS = {
-    '1': '⭐ 1 — Poor',
-    '2': '⭐ 2 — Below Average',
-    '3': '⭐ 3 — Average',
-    '4': '⭐ 4 — Good',
-    '5': '⭐ 5 — Excellent',
+    '1': ' 1 — Poor',
+    '2': ' 2 — Below Average',
+    '3': ' 3 — Average',
+    '4': ' 4 — Good',
+    '5': ' 5 — Excellent',
 };
 
 export default {
@@ -23,7 +23,7 @@ export default {
             await interaction.update({
                 embeds: [
                     new EmbedBuilder()
-                        .setTitle('⚠️ Invalid Feedback Link')
+                        .setTitle('Invalid Feedback Link')
                         .setDescription('This feedback link appears to be malformed.')
                         .setColor(getColor('error')),
                 ],
@@ -43,7 +43,7 @@ export default {
             await interaction.update({
                 embeds: [
                     new EmbedBuilder()
-                        .setTitle('⚠️ Ticket Not Found')
+                        .setTitle('Ticket Not Found')
                         .setDescription('Could not find the ticket associated with this survey.')
                         .setColor(getColor('error')),
                 ],
@@ -56,7 +56,7 @@ export default {
             await interaction.reply({
                 embeds: [
                     new EmbedBuilder()
-                        .setTitle('❌ Not Allowed')
+                        .setTitle('Not Allowed')
                         .setDescription('Only the ticket creator can submit feedback for this ticket.')
                         .setColor(getColor('error')),
                 ],
@@ -69,7 +69,7 @@ export default {
             await interaction.update({
                 embeds: [
                     new EmbedBuilder()
-                        .setTitle('✅ Already Submitted')
+                        .setTitle('Already Submitted')
                         .setDescription(`You already rated this ticket **${STAR_LABELS[String(ticketData.feedback.rating)]}**.\nThank you for your feedback!`)
                         .setColor(getColor('success')),
                 ],
@@ -105,7 +105,7 @@ export default {
         }
 
         const thankYouEmbed = new EmbedBuilder()
-            .setTitle('✅ Thanks for your feedback!')
+            .setTitle('Thanks for your feedback!')
             .setDescription(`You rated your support experience **${ratingLabel}**.\n\nYour feedback has been recorded and helps us improve!`)
             .setColor(getColor('success'))
             .setFooter({ text: 'Thank you for using our support system.' })

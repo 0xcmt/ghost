@@ -191,8 +191,8 @@ async function handleSetup(interaction, guild, client) {
         new ButtonBuilder()
             .setCustomId("verify_user")
             .setLabel(buttonText)
-            .setStyle(ButtonStyle.Success)
-            .setEmoji("✅")
+            .setStyle(ButtonStyle.Secondary)
+
     );
 
     const verifyMessage = await verificationChannel.send({

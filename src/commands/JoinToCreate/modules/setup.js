@@ -36,7 +36,7 @@ export default {
             });
 
             const embed = successEmbed(
-                '✅ Join to Create Setup Complete',
+                ' Join to Create Setup Complete',
                 `Created trigger channel: ${triggerChannel}\n\n` +
                 `**Settings:**\n` +
                 `• Temporary Channel Name Template: \`${nameTemplate}\`\n` +

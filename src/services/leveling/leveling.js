@@ -119,8 +119,8 @@ export async function getLeaderboard(client, guildId, limit = 10) {
 
 export function createLeaderboardEmbed(leaderboard, guild) {
   const embed = new EmbedBuilder()
-    .setTitle(`🏆 ${guild.name} Leaderboard`)
-    .setColor('#2ecc71')
+    .setTitle(`${guild.name} Leaderboard`)
+    .setColor('#D9D9D9')
     .setTimestamp();
     
   if (!leaderboard || leaderboard.length === 0) {
@@ -132,7 +132,7 @@ export function createLeaderboardEmbed(leaderboard, guild) {
   const rest = leaderboard.slice(3);
   
   const top3Text = top3.map((user, index) => {
-    const medal = ['🥇', '🥈', '🥉'][index];
+    const medal = ['', '', ''][index];
     return `${medal} **#${user.rank}** ${user.username} - Level ${user.level} (${user.totalXp} XP)`;
   }).join('\n');
   

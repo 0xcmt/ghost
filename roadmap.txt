@@ -1,4 +1,4 @@
-TitanBot Roadmap / Structure Overview
+Ghost Roadmap / Structure Overview
 
 Goal
 - Keep this as a practical map of the codebase.
@@ -25,7 +25,6 @@ src/
     - modules/logging_setchannel.js
   - Ticket/                   -> support ticket system + dashboard
   - ServerStats/              -> server stats channel system
-  - Economy/                  -> economy system
   - Moderation/               -> moderation/admin commands
   - Verification/             -> member verification flow
   - JoinToCreate/             -> dynamic voice channel creation

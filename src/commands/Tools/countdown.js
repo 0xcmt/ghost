@@ -66,7 +66,7 @@ export default {
         const row = createControlButtons(countdownId);
 
         const initialEmbed = successEmbed(
-            `⏱️ ${title}`,
+            ` ${title}`,
             `Time remaining: **${formatTime(totalSeconds)}**`,
         );
 
@@ -89,7 +89,7 @@ export default {
         startCountdown(countdownId, countdownData, activeCountdowns);
 
         await InteractionHelper.safeEditReply(interaction, {
-            content: "✅ Countdown started!",
+            content: "Countdown started!",
             flags: MessageFlags.Ephemeral,
         });
     },

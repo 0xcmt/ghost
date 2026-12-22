@@ -1,7 +1,7 @@
 import { getColor } from '../../../config/bot.js';
 import { PermissionFlagsBits } from 'discord.js';
 import { createEmbed } from '../../../utils/embeds.js';
-import { getServerCounters, saveServerCounters, getCounterEmoji as getCounterTypeEmoji, getCounterTypeLabel, getGuildCounterStats } from '../../../services/serverstatsService.js';
+import { getServerCounters, saveServerCounters, getCounterTypeLabel, getGuildCounterStats } from '../../../services/serverstatsService.js';
 import { logger } from '../../../utils/logger.js';
 
 import { InteractionHelper } from '../../../utils/interactionHelper.js';
@@ -46,7 +46,7 @@ export async function handleList(interaction, client) {
         if (validCounters.length === 0) {
             const embed = createEmbed({
                 title: "Server Counters",
-                description: "No counters have been set up for this server yet.\n\nUse `/serverstats create` to set up your first counter!",
+                description: "No counters have been set up for this server yet.\n\nUse`/serverstats create` to set up your first counter!",
                 color: getColor('warning')
             });
 
@@ -87,10 +87,10 @@ export async function handleList(interaction, client) {
             }
 
             const currentCount = getCurrentCount(stats, counter.type);
-            const status = channel.name.includes(':') ? '✅ Active' : '⚠️ Not Updated';
+            const status = channel.name.includes(':') ? ' Active' : ' Not Updated';
             
             embed.addFields({
-                name: `${getCounterTypeEmoji(counter.type)} Counter #${i + 1} - ${channel.name}`,
+                name: `${getCounterTypeDisplay(counter.type)} Counter #${i + 1} - ${channel.name}`,
                 value: `**ID:** \`${counter.id}\`\n**Type:** ${getCounterTypeDisplay(counter.type)}\n**Channel:** ${channel}\n**Current Count:** ${currentCount}\n**Status:** ${status}\n**Created:** ${new Date(counter.createdAt).toLocaleDateString()}`,
                 inline: false
             });
@@ -125,11 +125,7 @@ export async function handleList(interaction, client) {
 }
 
 function getCounterTypeDisplay(type) {
-    return `${getCounterTypeEmoji(type)} ${getCounterTypeLabel(type)}`;
-}
-
-function getCounterEmoji(type) {
-    return getCounterTypeEmoji(type);
+    return getCounterTypeLabel(type);
 }
 
 function getCurrentCount(stats, type) {

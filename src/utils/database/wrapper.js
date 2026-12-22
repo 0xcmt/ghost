@@ -25,7 +25,7 @@ class DatabaseWrapper {
                 this.db = pgDb;
                 this.connectionType = 'postgresql';
                 this.degradedReason = null;
-                logger.info('✅ PostgreSQL Database initialized - using persistent database');
+                logger.info(' PostgreSQL Database initialized - using persistent database');
                 this.initialized = true;
                 return;
             }
@@ -50,8 +50,8 @@ class DatabaseWrapper {
         this.useFallback = true;
         this.connectionType = 'memory';
         this.degradedReason = 'POSTGRES_UNAVAILABLE';
-        logger.warn('⚠️ DATABASE DEGRADED MODE ENABLED - Using in-memory storage (data will be lost on restart)');
-        logger.warn('⚠️ Please check PostgreSQL connection and restart the bot when fixed');
+        logger.warn(' DATABASE DEGRADED MODE ENABLED - Using in-memory storage (data will be lost on restart)');
+        logger.warn(' Please check PostgreSQL connection and restart the bot when fixed');
         this.initialized = true;
         this.degradedModeWarningShown = true;
     }
@@ -150,10 +150,10 @@ export async function initializeDatabase() {
     try {
         logger.info('Initializing Database (PostgreSQL > Memory fallback)...');
         await db.initialize();
-        logger.info('✅ Database initialized');
+        logger.info(' Database initialized');
         return { db };
     } catch (error) {
-        logger.error('❌ Database Initialization Error:', error);
+        logger.error(' Database Initialization Error:', error);
 
         if (error.code === 'SCHEMA_VERSION_MISMATCH') {
             throw error;

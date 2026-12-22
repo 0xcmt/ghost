@@ -26,13 +26,7 @@ function getApplicationStatusPresentation(statusValue) {
         normalized === 'approved' ? 'Accepted' :
         normalized === 'denied' ? 'Denied' :
         'Unknown';
-    const statusEmoji =
-        normalized === 'pending' ? '🟡' :
-        normalized === 'approved' ? '🟢' :
-        normalized === 'denied' ? '🔴' :
-        '⚪';
-
-    return { normalized, statusLabel, statusEmoji };
+    return { normalized, statusLabel };
 }
 
 export default {
@@ -259,7 +253,7 @@ async function handleSetup(interaction) {
 
     await submitted.reply({
         embeds: [successEmbed(
-            '✅ Application Created',
+            ' Application Created',
             `**${appName}** application has been created for ${role}.\n\nYou can customize the log channel, manager roles, questions, and retention period in the dashboard.`,
         )],
         flags: ['Ephemeral'],
@@ -306,11 +300,11 @@ async function handleReview(interaction) {
         new ButtonBuilder()
             .setCustomId(`app_review_approve_${appId}`)
             .setLabel('Approve')
-            .setStyle(ButtonStyle.Success),
+            .setStyle(ButtonStyle.Secondary),
         new ButtonBuilder()
             .setCustomId(`app_review_deny_${appId}`)
             .setLabel('Deny')
-            .setStyle(ButtonStyle.Danger),
+            .setStyle(ButtonStyle.Secondary),
     );
 
     await InteractionHelper.safeEditReply(interaction, {
@@ -334,7 +328,7 @@ async function handleReview(interaction) {
 
         const reasonModal = new ModalBuilder()
             .setCustomId(`app_review_reason_${appId}_${isApprove ? 'approve' : 'deny'}`)
-            .setTitle(`${isApprove ? 'Approve' : 'Deny'} Application - Reason`);
+            .setTitle(`${isApprove ?'Approve' : 'Deny'} Application - Reason`);
 
         reasonModal.addComponents(
             new ActionRowBuilder().addComponents(
@@ -380,7 +374,7 @@ async function handleReview(interaction) {
                 const statusColor = getApplicationStatusColor(status);
                 const reviewStatus = getApplicationStatusPresentation(status);
                 const dmEmbed = createEmbed({
-                    title: `${reviewStatus.statusEmoji} Application ${reviewStatus.statusLabel}`,
+                    title: `Application ${reviewStatus.statusLabel}`,
                     description: `Your application for **${application.roleName}** has been **${status}**\n` +
                         `**Note:** ${reason}\n\n` +
                         `Use \`/apply status id:${appId}\` to view details.`
@@ -413,7 +407,7 @@ async function handleReview(interaction) {
                                     .setColor(statusColor)
                                     .spliceFields(0, 1, {
                                         name: "Status",
-                                        value: `${reviewStatus.statusEmoji} ${reviewStatus.statusLabel}`,
+                                        value: reviewStatus.statusLabel,
                                     });
 
                                 await logMessage.edit({
@@ -566,10 +560,10 @@ async function handleList(interaction) {
             : 'Unknown date';
 
         embed.addFields({
-            name: `${statusView.statusEmoji} ${roleName} - ${username}`,
+            name: `${roleName} - ${username}`,
             value:
                 `**ID:** \`${app.id}\`\n` +
-                `**Status:** ${statusView.statusEmoji} ${statusView.statusLabel}\n` +
+                `**Status:** ${statusView.statusLabel}\n` +
                 `**Date:** ${createdAtDisplay}`,
             inline: true,
         });
