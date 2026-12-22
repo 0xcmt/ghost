@@ -1,10 +1,27 @@
 import { getColor } from '../../config/bot.js';
-import { SlashCommandBuilder, PermissionFlagsBits, PermissionsBitField, ChannelType, ActionRowBuilder, ButtonBuilder, ButtonStyle, MessageFlags } from 'discord.js';
+import { SlashCommandBuilder, PermissionFlagsBits, ChannelType, MessageFlags } from 'discord.js';
 import { createEmbed, successEmbed, infoEmbed, warningEmbed } from '../../utils/embeds.js';
 import { getGuildConfig, setGuildConfig } from '../../services/config/guildConfig.js';
 import { InteractionHelper } from '../../utils/interactionHelper.js';
 import { logger } from '../../utils/logger.js';
 import { handleInteractionError, replyUserError, ErrorTypes } from '../../utils/errorHandler.js';
+import {
+    buildTicketPanelMessage,
+    findTicketPanel,
+    getLegacyTicketPanel,
+    MAX_TICKET_PANELS,
+    normalizeTicketPanel,
+    normalizeTicketPanelId,
+} from '../../services/ticketPanelService.js';
+
+async function parsePanelId(interaction) {
+    try {
+        return normalizeTicketPanelId(interaction.options.getString('id'));
+    } catch (error) {
+        await replyUserError(interaction, { type: ErrorTypes.VALIDATION, message: error.message });
+        return null;
+    }
+}
 
 import ticketConfig from './modules/ticket_dashboard.js';
 
@@ -35,6 +52,7 @@ export default {
                         .setDescription(
                             "The main message/description for the ticket panel.",
                         )
+                        .setMaxLength(2000)
                         .setRequired(true),
                 )
                 .addStringOption((option) =>
@@ -43,6 +61,27 @@ export default {
                         .setDescription(
                             "The label for the ticket creation button (default: Create Ticket)",
                         )
+                        .setRequired(false),
+                )
+                .addStringOption((option) =>
+                    option
+                        .setName("panel_title")
+                        .setDescription("The title shown on the ticket panel.")
+                        .setMaxLength(256)
+                        .setRequired(false),
+                )
+                .addStringOption((option) =>
+                    option
+                        .setName("thumbnail_url")
+                        .setDescription("Small image shown beside the panel text.")
+                        .setMaxLength(2048)
+                        .setRequired(false),
+                )
+                .addStringOption((option) =>
+                    option
+                        .setName("image_url")
+                        .setDescription("Large image shown below the panel text.")
+                        .setMaxLength(2048)
                         .setRequired(false),
                 )
                 .addChannelOption((option) =>
@@ -90,6 +129,83 @@ export default {
             subcommand
                 .setName("dashboard")
                 .setDescription("Open the interactive ticket system dashboard"),
+        )
+        .addSubcommand((subcommand) =>
+            subcommand
+                .setName("panel-create")
+                .setDescription("Create an additional ticket panel")
+                .addStringOption((option) =>
+                    option.setName("id").setDescription("Unique panel ID, such as billing").setMaxLength(32).setRequired(true),
+                )
+                .addChannelOption((option) =>
+                    option.setName("channel").setDescription("Where to post this panel").addChannelTypes(ChannelType.GuildText).setRequired(true),
+                )
+                .addStringOption((option) =>
+                    option.setName("title").setDescription("Panel title").setMaxLength(256).setRequired(true),
+                )
+                .addStringOption((option) =>
+                    option.setName("message").setDescription("Panel description").setMaxLength(2000).setRequired(true),
+                )
+                .addStringOption((option) =>
+                    option.setName("button_label").setDescription("Ticket button label").setMaxLength(80),
+                )
+                .addChannelOption((option) =>
+                    option.setName("category").setDescription("Category for tickets from this panel").addChannelTypes(ChannelType.GuildCategory),
+                )
+                .addStringOption((option) =>
+                    option.setName("thumbnail_url").setDescription("Small image beside the panel text").setMaxLength(2048),
+                )
+                .addStringOption((option) =>
+                    option.setName("image_url").setDescription("Large image below the panel text").setMaxLength(2048),
+                ),
+        )
+        .addSubcommand((subcommand) =>
+            subcommand
+                .setName("panel-edit")
+                .setDescription("Edit an additional ticket panel")
+                .addStringOption((option) =>
+                    option.setName("id").setDescription("Panel ID to edit").setMaxLength(32).setRequired(true),
+                )
+                .addStringOption((option) =>
+                    option.setName("title").setDescription("New panel title").setMaxLength(256),
+                )
+                .addStringOption((option) =>
+                    option.setName("message").setDescription("New panel description").setMaxLength(2000),
+                )
+                .addStringOption((option) =>
+                    option.setName("button_label").setDescription("New ticket button label").setMaxLength(80),
+                )
+                .addChannelOption((option) =>
+                    option.setName("category").setDescription("New ticket category").addChannelTypes(ChannelType.GuildCategory),
+                )
+                .addBooleanOption((option) =>
+                    option.setName("clear_category").setDescription("Remove this panel's ticket category"),
+                )
+                .addStringOption((option) =>
+                    option.setName("thumbnail_url").setDescription("New small panel image URL").setMaxLength(2048),
+                )
+                .addBooleanOption((option) =>
+                    option.setName("clear_thumbnail").setDescription("Remove the panel thumbnail"),
+                )
+                .addStringOption((option) =>
+                    option.setName("image_url").setDescription("New large panel image URL").setMaxLength(2048),
+                )
+                .addBooleanOption((option) =>
+                    option.setName("clear_image").setDescription("Remove the panel image"),
+                ),
+        )
+        .addSubcommand((subcommand) =>
+            subcommand
+                .setName("panel-delete")
+                .setDescription("Delete an additional ticket panel")
+                .addStringOption((option) =>
+                    option.setName("id").setDescription("Panel ID to delete").setMaxLength(32).setRequired(true),
+                ),
+        )
+        .addSubcommand((subcommand) =>
+            subcommand
+                .setName("panel-list")
+                .setDescription("List the server's additional ticket panels"),
         ),
     category: "ticket",
 
@@ -118,10 +234,196 @@ export default {
             return ticketConfig.execute(interaction, config, client);
         }
 
+        if (subcommand === "panel-list") {
+            const guildConfig = await getGuildConfig(client, interaction.guildId);
+            const panels = Array.isArray(guildConfig.ticketPanels) ? guildConfig.ticketPanels : [];
+            const description = panels.length
+                ? panels.map((panel) => `**${panel.id}** · <#${panel.channelId}> · Category: ${panel.categoryId ? `<#${panel.categoryId}>` : 'server default'}`).join('\n')
+                : 'No additional ticket panels are configured.';
+            return InteractionHelper.safeEditReply(interaction, {
+                embeds: [infoEmbed('Ticket Panels', description)],
+            });
+        }
+
+        if (subcommand === "panel-create") {
+            const guildConfig = await getGuildConfig(client, interaction.guildId);
+            const id = await parsePanelId(interaction);
+            if (!id) return;
+            const panels = Array.isArray(guildConfig.ticketPanels) ? guildConfig.ticketPanels : [];
+            if (panels.some((panel) => panel.id === id)) {
+                return replyUserError(interaction, { type: ErrorTypes.VALIDATION, message: `Panel \`${id}\` already exists.` });
+            }
+            if (panels.length >= MAX_TICKET_PANELS) {
+                return replyUserError(interaction, { type: ErrorTypes.VALIDATION, message: `A server can have up to ${MAX_TICKET_PANELS} additional panels.` });
+            }
+
+            const channel = interaction.options.getChannel('channel');
+            const category = interaction.options.getChannel('category');
+            let panel;
+            try {
+                panel = normalizeTicketPanel({
+                    id,
+                    title: interaction.options.getString('title'),
+                    description: interaction.options.getString('message'),
+                    buttonLabel: interaction.options.getString('button_label'),
+                    channelId: channel.id,
+                    categoryId: category?.id || null,
+                    thumbnailUrl: interaction.options.getString('thumbnail_url'),
+                    imageUrl: interaction.options.getString('image_url'),
+                });
+            } catch (error) {
+                return replyUserError(interaction, { type: ErrorTypes.VALIDATION, message: error.message });
+            }
+            const message = await channel.send(buildTicketPanelMessage(panel));
+            panel.messageId = message.id;
+            guildConfig.ticketPanels = [...panels, panel];
+            try {
+                await setGuildConfig(client, interaction.guildId, guildConfig);
+            } catch (error) {
+                await message.delete().catch((deleteError) => {
+                    logger.error('Failed to remove an unconfigured ticket panel after save failed', {
+                        guildId: interaction.guildId,
+                        panelId: id,
+                        error: deleteError,
+                    });
+                });
+                throw error;
+            }
+            return InteractionHelper.safeEditReply(interaction, {
+                embeds: [successEmbed('Ticket Panel Created', `Panel \`${id}\` was posted in ${channel}.`)],
+            });
+        }
+
+        if (subcommand === "panel-edit") {
+            const guildConfig = await getGuildConfig(client, interaction.guildId);
+            const id = await parsePanelId(interaction);
+            if (!id) return;
+            const panels = Array.isArray(guildConfig.ticketPanels) ? guildConfig.ticketPanels : [];
+            const index = panels.findIndex((panel) => panel.id === id);
+            if (index === -1) {
+                return replyUserError(interaction, { type: ErrorTypes.VALIDATION, message: `Panel \`${id}\` was not found.` });
+            }
+
+            const panel = { ...panels[index] };
+            let changed = false;
+            const title = interaction.options.getString('title');
+            const messageText = interaction.options.getString('message');
+            const buttonLabel = interaction.options.getString('button_label');
+            const category = interaction.options.getChannel('category');
+            const thumbnailUrl = interaction.options.getString('thumbnail_url');
+            const imageUrl = interaction.options.getString('image_url');
+
+            if (title !== null) { panel.title = title; changed = true; }
+            if (messageText !== null) { panel.description = messageText; changed = true; }
+            if (buttonLabel !== null) { panel.buttonLabel = buttonLabel; changed = true; }
+            if (category) { panel.categoryId = category.id; changed = true; }
+            if (interaction.options.getBoolean('clear_category')) { panel.categoryId = null; changed = true; }
+            if (thumbnailUrl !== null) { panel.thumbnailUrl = thumbnailUrl; changed = true; }
+            if (interaction.options.getBoolean('clear_thumbnail')) { panel.thumbnailUrl = null; changed = true; }
+            if (imageUrl !== null) { panel.imageUrl = imageUrl; changed = true; }
+            if (interaction.options.getBoolean('clear_image')) { panel.imageUrl = null; changed = true; }
+            if (!changed) {
+                return replyUserError(interaction, { type: ErrorTypes.VALIDATION, message: 'Choose at least one panel setting to update.' });
+            }
+
+            let updatedPanel;
+            try {
+                updatedPanel = normalizeTicketPanel(panel);
+            } catch (error) {
+                return replyUserError(interaction, { type: ErrorTypes.VALIDATION, message: error.message });
+            }
+            let panelChannel;
+            try {
+                panelChannel = await interaction.guild.channels.fetch(updatedPanel.channelId);
+            } catch (error) {
+                if (error.code !== 10003) throw error;
+            }
+            if (!panelChannel?.isTextBased?.() || typeof panelChannel.send !== 'function') {
+                return replyUserError(interaction, { type: ErrorTypes.CONFIGURATION, message: 'The panel channel is unavailable. Recreate the panel in a valid text channel.' });
+            }
+            panels[index] = updatedPanel;
+            guildConfig.ticketPanels = panels;
+            await setGuildConfig(client, interaction.guildId, guildConfig);
+
+            let refreshedMessage;
+            try {
+                const panelMessage = updatedPanel.messageId
+                    ? await panelChannel.messages.fetch(updatedPanel.messageId).catch((error) => {
+                        if (error.code === 10008) return null;
+                        throw error;
+                    })
+                    : null;
+                refreshedMessage = panelMessage
+                    ? await panelMessage.edit(buildTicketPanelMessage(updatedPanel))
+                    : await panelChannel.send(buildTicketPanelMessage(updatedPanel));
+            } catch (error) {
+                logger.error('Ticket panel settings saved but the published panel could not be refreshed', {
+                    guildId: interaction.guildId,
+                    panelId: id,
+                    error,
+                });
+                return replyUserError(interaction, {
+                    type: ErrorTypes.CONFIGURATION,
+                    message: 'Panel settings were saved, but the posted panel could not be refreshed. Check bot permissions and run `/ticket panel-edit` again.',
+                });
+            }
+
+            if (updatedPanel.messageId !== refreshedMessage.id) {
+                updatedPanel.messageId = refreshedMessage.id;
+                try {
+                    await setGuildConfig(client, interaction.guildId, guildConfig);
+                } catch (error) {
+                    await refreshedMessage.delete().catch((deleteError) => {
+                        logger.error('Failed to remove an untracked ticket panel after save failed', {
+                            guildId: interaction.guildId,
+                            panelId: id,
+                            error: deleteError,
+                        });
+                    });
+                    throw error;
+                }
+            }
+            return InteractionHelper.safeEditReply(interaction, {
+                embeds: [successEmbed('Ticket Panel Updated', `Panel \`${id}\` and its posted message were updated.`)],
+            });
+        }
+
+        if (subcommand === "panel-delete") {
+            const guildConfig = await getGuildConfig(client, interaction.guildId);
+            const id = await parsePanelId(interaction);
+            if (!id) return;
+            const panels = Array.isArray(guildConfig.ticketPanels) ? guildConfig.ticketPanels : [];
+            const panel = findTicketPanel(guildConfig, id);
+            if (!panel) {
+                return replyUserError(interaction, { type: ErrorTypes.VALIDATION, message: `Panel \`${id}\` was not found.` });
+            }
+
+            if (panel.channelId && panel.messageId) {
+                let channel;
+                try {
+                    channel = await interaction.guild.channels.fetch(panel.channelId);
+                } catch (error) {
+                    if (error.code !== 10003) throw error;
+                }
+                if (channel?.messages) {
+                    const message = await channel.messages.fetch(panel.messageId).catch((error) => {
+                        if (error.code === 10008) return null;
+                        throw error;
+                    });
+                    if (message) await message.delete();
+                }
+            }
+            guildConfig.ticketPanels = panels.filter((entry) => entry.id !== id);
+            await setGuildConfig(client, interaction.guildId, guildConfig);
+            return InteractionHelper.safeEditReply(interaction, {
+                embeds: [successEmbed('Ticket Panel Deleted', `Panel \`${id}\` was deleted.`)],
+            });
+        }
+
         if (subcommand === "setup") {
             const existingConfig = await getGuildConfig(client, interaction.guildId);
             if (existingConfig?.ticketPanelChannelId) {
-                return await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: `This server already has a ticket system set up (panel in <#${existingConfig.ticketPanelChannelId}>).\n\nOnly one ticket system is supported per server. Use \`/ticket dashboard\` to edit or update the existing setup, or select **Delete System** from the dashboard to remove it and start fresh.` });
+                return await replyUserError(interaction, { type: ErrorTypes.UNKNOWN, message: `The default ticket panel is already set up in <#${existingConfig.ticketPanelChannelId}>. Use \`/ticket dashboard\` to edit it, or \`/ticket panel-create\` to add more panels.` });
             }
 
             const panelChannel =
@@ -133,28 +435,21 @@ const panelMessage = interaction.options.getString("panel_message") || "Click th
             const buttonLabel =
                 interaction.options.getString("button_label") ||
 "Create Ticket";
+            const panelTitle = interaction.options.getString("panel_title") || "Support Tickets";
+            const thumbnailUrl = interaction.options.getString("thumbnail_url");
+            const imageUrl = interaction.options.getString("image_url");
             const maxTicketsPerUser = interaction.options.getInteger("max_tickets_per_user") || 3;
 const dmOnClose = interaction.options.getBoolean("dm_on_close") !== false;
 
-            const setupEmbed = createEmbed({ 
-                title: "Support Tickets", 
-description: panelMessage,
-                color: getColor('info')
-            });
-
-            const ticketButton = new ActionRowBuilder().addComponents(
-                new ButtonBuilder()
-                    .setCustomId("create_ticket")
-.setLabel(buttonLabel)
-                    .setStyle(ButtonStyle.Secondary)
-                    ,
-            );
-
             try {
-                const sentPanel = await panelChannel.send({
-                    embeds: [setupEmbed],
-                    components: [ticketButton],
-                });
+                const sentPanel = await panelChannel.send(buildTicketPanelMessage({
+                    ...getLegacyTicketPanel(existingConfig),
+                    title: panelTitle,
+                    description: panelMessage,
+                    buttonLabel,
+                    thumbnailUrl,
+                    imageUrl,
+                }));
 
                 if (client.db && interaction.guildId) {
                     const currentConfig = existingConfig;
@@ -164,6 +459,9 @@ description: panelMessage,
                     currentConfig.ticketPanelChannelId = panelChannel.id;
                     currentConfig.ticketPanelMessageId = sentPanel?.id || null;
                     currentConfig.ticketPanelMessage = panelMessage;
+                    currentConfig.ticketPanelTitle = panelTitle;
+                    currentConfig.ticketPanelThumbnailUrl = thumbnailUrl || null;
+                    currentConfig.ticketPanelImageUrl = imageUrl || null;
                     currentConfig.ticketButtonLabel = buttonLabel;
                     currentConfig.maxTicketsPerUser = maxTicketsPerUser;
                     currentConfig.dmOnClose = dmOnClose;

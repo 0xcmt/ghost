@@ -8,6 +8,7 @@ import { InteractionHelper } from '../utils/interactionHelper.js';
 import { checkRateLimit } from '../utils/rateLimiter.js';
 import { replyUserError, ErrorTypes, handleInteractionError, createError } from '../utils/errorHandler.js';
 import { getTicketPermissionContext } from '../utils/ticket/ticketPermissions.js';
+import { findTicketPanel } from '../services/ticketPanelService.js';
 
 function escapeHtml(text) {
   if (!text) return '';
@@ -104,9 +105,10 @@ async function ensureTicketPermission(interaction, client, actionLabel, options 
 
 const createTicketHandler = {
   name: 'create_ticket',
-  async execute(interaction, client) {
+  async execute(interaction, client, args = []) {
     try {
       if (!(await ensureGuildContext(interaction))) return;
+      const panelId = args[0] || null;
 
       const rateLimitKey = `${interaction.user.id}:create_ticket`;
       const allowed = await checkRateLimit(rateLimitKey, 3, 60000);
@@ -116,6 +118,12 @@ const createTicketHandler = {
       }
 
       const config = await getGuildConfig(client, interaction.guildId);
+      if (panelId && !findTicketPanel(config, panelId)) {
+        return replyUserError(interaction, {
+          type: ErrorTypes.CONFIGURATION,
+          message: 'This ticket panel is no longer available. Contact a server administrator.',
+        });
+      }
       const maxTicketsPerUser = config.maxTicketsPerUser || 3;
       
       const { getUserTicketCount } = await import('../services/ticket.js');
@@ -126,7 +134,7 @@ const createTicketHandler = {
       }
       
       const modal = new ModalBuilder()
-        .setCustomId('create_ticket_modal')
+        .setCustomId(panelId ? `create_ticket_modal:${panelId}` : 'create_ticket_modal')
         .setTitle('Create a Ticket');
 
       const reasonInput = new TextInputBuilder()
@@ -152,22 +160,32 @@ const createTicketHandler = {
 
 const createTicketModalHandler = {
   name: 'create_ticket_modal',
-  async execute(interaction, client) {
+  async execute(interaction, client, args = []) {
     try {
       if (!(await ensureGuildContext(interaction))) return;
+      const panelId = args[0] || null;
 
       const deferSuccess = await InteractionHelper.safeDefer(interaction, { flags: MessageFlags.Ephemeral });
       if (!deferSuccess) return;
       
       const reason = interaction.fields.getTextInputValue('reason');
       const config = await getGuildConfig(client, interaction.guildId);
-      const categoryId = config.ticketCategoryId || null;
+      const panel = panelId ? findTicketPanel(config, panelId) : null;
+      if (panelId && !panel) {
+        return replyUserError(interaction, {
+          type: ErrorTypes.CONFIGURATION,
+          message: 'This ticket panel is no longer available. Contact a server administrator.',
+        });
+      }
+      const categoryId = panelId ? (panel.categoryId || null) : (config.ticketCategoryId || null);
       
       const { channel } = await createTicket(
         interaction.guild,
         interaction.member,
         categoryId,
-        reason
+        reason,
+        'none',
+        panelId,
       );
       await interaction.editReply({
         embeds: [successEmbed(
