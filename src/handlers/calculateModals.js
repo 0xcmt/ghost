@@ -56,7 +56,7 @@ async function calculateModalHandler(interaction, client, args) {
             }
 
             const updatedEmbed = successEmbed(
-                "🧮 Calculation Result",
+                " Calculation Result",
                 `**Expression:** \`${newExpression.replace(/`/g, "\`")}\`\n` +
                     `**Result:** \`${formattedNewResult}\`\n\n` +
                     `*Use the buttons in the channel message to perform more operations.*`,
@@ -77,7 +77,7 @@ async function calculateModalHandler(interaction, client, args) {
             calculationContexts.delete(contextKey);
 
             await interaction.editReply({
-                embeds: [successEmbed('✅ Calculated', `\`${newExpression}\` = \`${formattedNewResult}\``)],
+                embeds: [successEmbed(' Calculated', `\`${newExpression}\` = \`${formattedNewResult}\``)],
             });
 
         } catch (calcError) {

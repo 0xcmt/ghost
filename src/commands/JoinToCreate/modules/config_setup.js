@@ -49,7 +49,7 @@ export default {
                 },
                 {
                     name: 'Current User Limit',
-                    value: `${currentConfig.channelOptions?.[triggerChannel.id]?.userLimit || currentConfig.userLimit === 0 ? 'No limit' : currentConfig.userLimit + ' users'}`,
+                    value: `${currentConfig.channelOptions?.[triggerChannel.id]?.userLimit || currentConfig.userLimit === 0 ?'No limit' : currentConfig.userLimit + ' users'}`,
                     inline: true
                 },
                 {
@@ -175,7 +175,7 @@ async function handleNameTemplateChange(interaction, triggerChannel, currentConf
         .addFields(
             {
                 name: 'Available Variables',
-                value: '• `{username}` - User\'s username\n• `{display_name}` - User\'s display name\n• `{user_tag}` - User\'s tag (User#1234)\n• `{guild_name}` - Server name',
+                value: '•`{username}` - User\'s username\n• `{display_name}` - User\'s display name\n• `{user_tag}` - User\'s tag (User#1234)\n• `{guild_name}` - Server name',
                 inline: false
             },
             {
@@ -258,7 +258,7 @@ async function handleUserLimitChange(interaction, triggerChannel, currentConfig,
         .addFields(
             {
                 name: 'Current Limit',
-                value: `${currentConfig.channelOptions?.[triggerChannel.id]?.userLimit || currentConfig.userLimit === 0 ? 'No limit' : currentConfig.userLimit + ' users'}`,
+                value: `${currentConfig.channelOptions?.[triggerChannel.id]?.userLimit || currentConfig.userLimit === 0 ?'No limit' : currentConfig.userLimit + ' users'}`,
                 inline: false
             }
         )
@@ -416,14 +416,14 @@ async function handleRemoveTrigger(interaction, triggerChannel, currentConfig, c
     const embed = new EmbedBuilder()
         .setTitle('Remove Trigger Channel')
         .setDescription(`Are you sure you want to remove ${triggerChannel} from the Join to Create system?`)
-        .setColor('#ff6600')
+        .setColor('#808080')
         .setFooter({ text: 'This action cannot be undone' });
 
     const row = new ActionRowBuilder().addComponents(
         new ButtonBuilder()
             .setCustomId(`confirm_remove_${triggerChannel.id}`)
             .setLabel('Remove Channel')
-            .setStyle(ButtonStyle.Danger),
+            .setStyle(ButtonStyle.Secondary),
         new ButtonBuilder()
             .setCustomId(`cancel_remove_${triggerChannel.id}`)
             .setLabel('Cancel')
@@ -516,7 +516,7 @@ async function handleViewSettings(interaction, triggerChannel, currentConfig, cl
             },
             {
                 name: 'User Limit',
-                value: `${channelConfig.userLimit || currentConfig.userLimit === 0 ? 'No limit' : (channelConfig.userLimit || currentConfig.userLimit) + ' users'}`,
+                value: `${channelConfig.userLimit || currentConfig.userLimit === 0 ?'No limit' : (channelConfig.userLimit || currentConfig.userLimit) + ' users'}`,
                 inline: true
             },
             {
@@ -531,7 +531,7 @@ async function handleViewSettings(interaction, triggerChannel, currentConfig, cl
             },
             {
                 name: 'System Status',
-                value: currentConfig.enabled ? '✅ Enabled' : '❌ Disabled',
+                value: currentConfig.enabled ? ' Enabled' : ' Disabled',
                 inline: true
             },
             {

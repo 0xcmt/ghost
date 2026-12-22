@@ -277,7 +277,7 @@ export async function checkBirthdays(client) {
   const currentDay = today.getUTCDate();
 
   if (process.env.NODE_ENV !== 'production') {
-    logger.debug(`🎂 Running daily birthday check for UTC: ${currentMonth}/${currentDay}.`);
+    logger.debug(` Running daily birthday check for UTC: ${currentMonth}/${currentDay}.`);
   }
 
   for (const [guildId, guild] of client.guilds.cache) {
@@ -328,7 +328,7 @@ export async function checkBirthdays(client) {
             birthdayMembers.push(member);
             if (birthdayRoleId) {
               try {
-                await member.roles.add(birthdayRoleId, "Happy Birthday! 🎉");
+                await member.roles.add(birthdayRoleId, "Happy Birthday! ");
                 updatedTrackingData[userId] = true;
               } catch (error) {
                   logger.error(`Error adding birthday role to ${member.user.tag}:`, error);
@@ -344,9 +344,9 @@ export async function checkBirthdays(client) {
         
         await channel.send({
           embeds: [{
-            title: '🎉 Happy Birthday! 🎂',
-            description: `A very happy birthday to ${mentionList}! Wishing you an amazing day! 🎈`,
-            color: 0xff69b4,
+            title: 'Happy Birthday!',
+            description: `A very happy birthday to ${mentionList}! Wishing you an amazing day!`,
+            color: '#A6A6A6',
             footer: { text: 'Birthday Bot' },
             timestamp: new Date()
           }]

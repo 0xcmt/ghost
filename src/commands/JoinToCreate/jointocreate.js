@@ -102,7 +102,7 @@ export default {
                 
                 if (error instanceof TitanBotError) {
                     errorMessage = error.userMessage || 'An error occurred. Please try again.';
-                    logger.debug(`TitanBotError [${error.type}]: ${error.message}`, error.context || {});
+                    logger.debug(`BotError [${error.type}]: ${error.message}`, error.context || {});
                 } else {
                     logger.error('Unexpected error in jointocreate command:', error);
                     errorMessage = 'An unexpected error occurred. Please try again or contact support.';
@@ -200,7 +200,7 @@ async function handleSetupSubcommand(interaction, client) {
         logger.info(`Successfully created Join to Create system in guild ${guildId}`);
 
         const responseEmbed = successEmbed(
-            '✅ Setup Complete',
+            ' Setup Complete',
             `Created Join to Create channel: ${triggerChannel}\n\n` +
             `**Settings:**\n` +
             `• Template: \`${nameTemplate}\`\n` +
@@ -244,7 +244,7 @@ async function handleConfigSubcommand(interaction, client) {
                 },
                 {
                     name: 'User Limit',
-                    value: `${(channelConfig.userLimit ?? currentConfig.userLimit ?? 0) === 0 ? 'Unlimited' : (channelConfig.userLimit ?? currentConfig.userLimit ?? 0) + ' users'}`,
+                    value: `${(channelConfig.userLimit ?? currentConfig.userLimit ?? 0) === 0 ?'Unlimited' : (channelConfig.userLimit ?? currentConfig.userLimit ?? 0) + ' users'}`,
                     inline: true
                 },
                 {
@@ -258,23 +258,23 @@ async function handleConfigSubcommand(interaction, client) {
 
         const nameButton = new ButtonBuilder()
             .setCustomId(`jtc_config_name_${triggerChannel.id}`)
-            .setLabel('📝 Name Template')
-            .setStyle(ButtonStyle.Primary);
+            .setLabel('Name Template')
+            .setStyle(ButtonStyle.Secondary);
 
         const limitButton = new ButtonBuilder()
             .setCustomId(`jtc_config_limit_${triggerChannel.id}`)
-            .setLabel('👥 User Limit')
-            .setStyle(ButtonStyle.Primary);
+            .setLabel('User Limit')
+            .setStyle(ButtonStyle.Secondary);
 
         const bitrateButton = new ButtonBuilder()
             .setCustomId(`jtc_config_bitrate_${triggerChannel.id}`)
-            .setLabel('🎵 Bitrate')
-            .setStyle(ButtonStyle.Primary);
+            .setLabel('Bitrate')
+            .setStyle(ButtonStyle.Secondary);
 
         const deleteButton = new ButtonBuilder()
             .setCustomId(`jtc_config_delete_${triggerChannel.id}`)
-            .setLabel('🗑️ Remove Channel')
-            .setStyle(ButtonStyle.Danger);
+            .setLabel('Remove Channel')
+            .setStyle(ButtonStyle.Secondary);
 
         const row = new ActionRowBuilder().addComponents(nameButton, limitButton, bitrateButton, deleteButton);
 
@@ -303,7 +303,7 @@ async function handleConfigSubcommand(interaction, client) {
                 
                 if (!hasManageGuildPermission(buttonInteraction.member)) {
                     await buttonInteraction.reply({
-                        content: '❌ You need **Manage Server** permission to use these controls.',
+                        content: 'You need **Manage Server** permission to use these controls.',
                         flags: MessageFlags.Ephemeral
                     });
                     return;
@@ -332,7 +332,7 @@ async function handleConfigSubcommand(interaction, client) {
                 }
 
                 await buttonInteraction.reply({
-                    content: `❌ ${userMessage}`,
+                    content: `${userMessage}`,
                     flags: MessageFlags.Ephemeral
                 }).catch(() => {});
             }
@@ -412,7 +412,7 @@ async function handleNameTemplateModal(interaction, triggerChannel, currentConfi
 
         if (!hasManageGuildPermission(modalSubmission.member)) {
             await modalSubmission.reply({
-                content: '❌ You need **Manage Server** permission to modify these settings.',
+                content: 'You need **Manage Server** permission to modify these settings.',
                 flags: MessageFlags.Ephemeral
             });
             return;
@@ -480,7 +480,7 @@ async function handleUserLimitModal(interaction, triggerChannel, currentConfig, 
 
         if (!hasManageGuildPermission(modalSubmission.member)) {
             await modalSubmission.reply({
-                content: '❌ You need **Manage Server** permission to modify these settings.',
+                content: 'You need **Manage Server** permission to modify these settings.',
                 flags: MessageFlags.Ephemeral
             });
             return;
@@ -548,7 +548,7 @@ async function handleBitrateModal(interaction, triggerChannel, currentConfig, cl
 
         if (!hasManageGuildPermission(modalSubmission.member)) {
             await modalSubmission.reply({
-                content: '❌ You need **Manage Server** permission to modify these settings.',
+                content: 'You need **Manage Server** permission to modify these settings.',
                 flags: MessageFlags.Ephemeral
             });
             return;
@@ -591,11 +591,11 @@ async function handleChannelDeletion(interaction, triggerChannel, currentConfig,
         const confirmRow = new ActionRowBuilder().addComponents(
             new ButtonBuilder()
                 .setCustomId(`jtc_delete_confirm_${triggerChannel.id}`)
-                .setLabel('🗑️ Yes, Delete')
-                .setStyle(ButtonStyle.Danger),
+                .setLabel('Yes, Delete')
+                .setStyle(ButtonStyle.Secondary),
             new ButtonBuilder()
                 .setCustomId(`jtc_delete_cancel_${triggerChannel.id}`)
-                .setLabel('❌ Cancel')
+                .setLabel('Cancel')
                 .setStyle(ButtonStyle.Secondary)
         );
 
@@ -620,7 +620,7 @@ async function handleChannelDeletion(interaction, triggerChannel, currentConfig,
                 
                 if (!hasManageGuildPermission(buttonInteraction.member)) {
                     await buttonInteraction.reply({
-                        content: '❌ You need **Manage Server** permission to remove channels.',
+                        content: 'You need **Manage Server** permission to remove channels.',
                         flags: MessageFlags.Ephemeral
                     });
                     return;
@@ -658,7 +658,7 @@ async function handleChannelDeletion(interaction, triggerChannel, currentConfig,
             } catch (collectError) {
                 logger.error('Error handling delete confirmation:', collectError);
                 await buttonInteraction.reply({
-                    content: '❌ An error occurred while processing your request.',
+                    content: 'An error occurred while processing your request.',
                     flags: MessageFlags.Ephemeral
                 }).catch(() => {});
             }

@@ -267,7 +267,7 @@ async function handleSetup(interaction) {
                     label: truncateText(role.name, SELECT_OPTION_LABEL_LIMIT),
                     description: truncateText(`Add/remove the ${role.name} role`, SELECT_OPTION_DESCRIPTION_LIMIT),
                     value: role.id,
-                    emoji: '🎭'
+
                 }))
             )
     );
@@ -348,7 +348,7 @@ async function handleSetup(interaction) {
     }
 
     await InteractionHelper.safeEditReply(interaction, {
-        embeds: [successEmbed('Success', `✅ Reaction role panel created in ${channel}!\n\n${message.url}`)]
+        embeds: [successEmbed('Success', ` Reaction role panel created in ${channel}!\n\n${message.url}`)]
     });
 }
 
@@ -398,7 +398,7 @@ async function rebuildLivePanelMessage(guild, panelData) {
                         label: r.name.substring(0, 100),
                         description: `Add/remove the ${r.name} role`.substring(0, 100),
                         value: r.id,
-                        emoji: '🎭',
+
                     })),
                 ),
         );
@@ -455,8 +455,8 @@ function buildReactionRoleDashboardPayload(panelData, discordMsg, guildId, guild
             new ButtonBuilder()
                 .setCustomId(`rr_repost_${guildId}`)
                 .setLabel('Repost Panel')
-                .setStyle(ButtonStyle.Primary)
-                .setEmoji('📌'),
+                .setStyle(ButtonStyle.Secondary)
+                ,
         );
     }
 
@@ -464,13 +464,13 @@ function buildReactionRoleDashboardPayload(panelData, discordMsg, guildId, guild
         new ButtonBuilder()
             .setCustomId(`rr_edit_text_${guildId}`)
             .setLabel('Edit Panel Text')
-            .setStyle(ButtonStyle.Primary)
-            .setEmoji('✏️'),
+            .setStyle(ButtonStyle.Secondary)
+            ,
         new ButtonBuilder()
             .setCustomId(`rr_delete_${guildId}`)
             .setLabel('Delete Panel')
-            .setStyle(ButtonStyle.Danger)
-            .setEmoji('🗑️'),
+            .setStyle(ButtonStyle.Secondary)
+            ,
     );
 
     const optionsSelect = new StringSelectMenuBuilder()
@@ -481,14 +481,14 @@ function buildReactionRoleDashboardPayload(panelData, discordMsg, guildId, guild
                 .setLabel('Add Role')
                 .setDescription('Add a role to this panel (up to 25 total)')
                 .setValue('add_role')
-                .setEmoji('➕'),
+                ,
             ...(panelData.roles.length > 0
                 ? [
                       new StringSelectMenuOptionBuilder()
                           .setLabel('Remove Role')
                           .setDescription('Remove a role from this panel')
                           .setValue('remove_role')
-                          .setEmoji('➖'),
+                          ,
                   ]
                 : []),
         );
@@ -552,7 +552,7 @@ async function repostReactionRolePanel(guild, panelData, client, guildId, fallba
                     label: role.name.substring(0, 100),
                     description: `Add/remove the ${role.name} role`.substring(0, 100),
                     value: role.id,
-                    emoji: '🎭',
+
                 })),
             ),
     );
@@ -876,7 +876,7 @@ async function handleRemoveRole(selectInteraction, rootInteraction, panelData, p
         .setMaxValues(1)
         .addOptions(
             roleOptions.map(r =>
-                new StringSelectMenuOptionBuilder().setLabel(r.label).setValue(r.value).setEmoji('🎭'),
+                new StringSelectMenuOptionBuilder().setLabel(r.label).setValue(r.value),
             ),
         );
 
@@ -917,7 +917,7 @@ async function handleRemoveRole(selectInteraction, rootInteraction, panelData, p
             await removeInteraction.followUp({
                 embeds: [
                     successEmbed(
-                        '✅ Role Removed',
+                        ' Role Removed',
                         'That was the last role on the panel. The panel has been deleted.',
                     ),
                 ],
@@ -934,7 +934,7 @@ async function handleRemoveRole(selectInteraction, rootInteraction, panelData, p
                     embeds: [
                         new EmbedBuilder()
                             .setTitle('Reaction Roles Dashboard')
-                            .setDescription('No panels remain. Use `/reactroles setup` to create one.')
+                            .setDescription('No panels remain. Use`/reactroles setup` to create one.')
                             .setColor(getColor('info')),
                     ],
                     components: [],
@@ -946,7 +946,7 @@ async function handleRemoveRole(selectInteraction, rootInteraction, panelData, p
                     embeds: [
                         new EmbedBuilder()
                             .setTitle('Reaction Roles Dashboard')
-                            .setDescription('Panel deleted. Run `/reactroles dashboard` to manage another panel.')
+                            .setDescription('Panel deleted. Run`/reactroles dashboard` to manage another panel.')
                             .setColor(getColor('success')),
                     ],
                     components: [],
@@ -961,7 +961,7 @@ async function handleRemoveRole(selectInteraction, rootInteraction, panelData, p
             await removeInteraction.followUp({
                 embeds: [
                     successEmbed(
-                        '✅ Role Removed',
+                        ' Role Removed',
                         `${role ? role.toString() :`<@&${roleId}>`} has been removed from the panel.`,
                     ),
                 ],
@@ -998,7 +998,7 @@ async function handleDeletePanel(btnInteraction, rootInteraction, panelData, pan
         .setTitle('Delete Reaction Role Panel');
 
     const deleteWarningText = new TextDisplayBuilder()
-        .setContent(`⚠️ You are about to permanently delete the panel **${title}**. This will remove the Discord message and all associated reaction role assignments.`);
+        .setContent(` You are about to permanently delete the panel **${title}**. This will remove the Discord message and all associated reaction role assignments.`);
 
     const deleteCheckbox = new CheckboxBuilder()
         .setCustomId('delete_confirmation')
@@ -1075,7 +1075,7 @@ async function handleDeletePanel(btnInteraction, rootInteraction, panelData, pan
             embeds: [
                 new EmbedBuilder()
                     .setTitle('Reaction Roles Dashboard')
-                    .setDescription('No panels remain. Use `/reactroles setup` to create one.')
+                    .setDescription('No panels remain. Use`/reactroles setup` to create one.')
                     .setColor(getColor('info')),
             ],
             components: [],
@@ -1086,7 +1086,7 @@ async function handleDeletePanel(btnInteraction, rootInteraction, panelData, pan
             embeds: [
                 new EmbedBuilder()
                     .setTitle('Reaction Roles Dashboard')
-                    .setDescription('Panel deleted. Run `/reactroles dashboard` to manage another panel.')
+                    .setDescription('Panel deleted. Run`/reactroles dashboard` to manage another panel.')
                     .setColor(getColor('success')),
             ],
             components: [],

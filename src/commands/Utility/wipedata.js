@@ -12,15 +12,12 @@ export default {
 
     async execute(interaction, guildConfig, client) {
         const warningMessage = 
-            `⚠️ **THIS ACTION IS IRREVERSIBLE!** ⚠️\n\n` +
+            ` **THIS ACTION IS IRREVERSIBLE!** \n\n` +
             `This will permanently delete **ALL** your data from this server including:\n` +
-            `• 💰 Economy balance (wallet & bank)\n` +
-            `• 📊 Levels and XP\n` +
-            `• 🎒 Inventory items\n` +
-            `• 🛍️ Shop purchases\n` +
-            `• 🎂 Birthday information\n` +
-            `• 🔢 Counter data\n` +
-            `• 📋 All other personal data\n\n` +
+            `•  Levels and XP\n` +
+            `•  Birthday information\n` +
+            `•  Counter data\n` +
+            `•  All other personal data\n\n` +
             `**This cannot be undone. Are you absolutely sure?**`;
 
         const embed = warningEmbed('Wipe All Data', warningMessage);

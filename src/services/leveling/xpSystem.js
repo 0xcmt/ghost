@@ -40,7 +40,7 @@ export const addXp = wrapServiceBoundary(async function addXp(client, guild, mem
       didLevelUp = true;
       xpNeededForNextLevel = getXpForLevel(levelData.level);
 
-      logger.info(`🎉 ${member.user.tag} leveled up to level ${levelData.level} in ${guild.name}`);
+      logger.info(` ${member.user.tag} leveled up to level ${levelData.level} in ${guild.name}`);
 
       if (config.roleRewards && config.roleRewards[levelData.level]) {
         await awardRoleReward(guild, member, config.roleRewards[levelData.level], levelData.level);
@@ -103,7 +103,7 @@ async function awardRoleReward(guild, member, roleId, level) {
     }
 
     await member.roles.add(role, `Level ${level} reward`);
-    logger.info(`✅ Awarded role ${role.name} to ${member.user.tag} for reaching level ${level}`);
+    logger.info(` Awarded role ${role.name} to ${member.user.tag} for reaching level ${level}`);
   } catch (error) {
     logger.error(`Failed to award role reward to ${member.user.id}:`, error);
   }

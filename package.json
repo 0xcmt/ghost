@@ -1,7 +1,7 @@
 {
-  "name": "titanbot",
+  "name": "bravo-0-7",
   "version": "2.1.0",
-  "description": "Modular Ultimate Community Bot by Touchpoint Support",
+  "description": "Lieutenant Bravo 0-7 for Cudane.",
   "main": "src/app.js",
   "type": "module",
   "scripts": {

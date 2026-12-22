@@ -12,9 +12,9 @@ export default {
 
         if (next5.length === 0) {
             const embed = new EmbedBuilder()
-                .setColor(0xFF0000)
+                .setColor('#595959')
                 .setTitle('No Birthdays Found')
-                .setDescription('No birthdays have been set up in this server yet. Use `/birthday set` to add birthdays!');
+                .setDescription('No birthdays have been set up in this server yet. Use`/birthday set` to add birthdays!');
             return await InteractionHelper.safeEditReply(interaction, {
                 embeds: [embed]
             });
@@ -31,9 +31,9 @@ export default {
 
             let timeUntil = '';
             if (birthday.daysUntil === 0) {
-                timeUntil = '🎉 **Today!**';
+                timeUntil = ' **Today!**';
             } else if (birthday.daysUntil === 1) {
-                timeUntil = '📅 **Tomorrow!**';
+                timeUntil = ' **Tomorrow!**';
             } else {
                 timeUntil = `In ${birthday.daysUntil} day${birthday.daysUntil > 1 ? 's' : ''}`;
             }
@@ -41,7 +41,7 @@ export default {
 
         if (displayIndex === 0) {
             const embed = new EmbedBuilder()
-                .setColor(0xFF0000)
+                .setColor('#595959')
                 .setTitle('No Upcoming Birthdays')
                 .setDescription('No upcoming birthdays found for current server members.');
             return await InteractionHelper.safeEditReply(interaction, {
@@ -49,7 +49,7 @@ export default {
             });
         }
 
-        let birthdayList = `🎂 **Next 5 Upcoming Birthdays**\n\nHere are the next 5 birthdays in ${interaction.guild.name}:\n\n`;
+        let birthdayList = ` **Next 5 Upcoming Birthdays**\n\nHere are the next 5 birthdays in ${interaction.guild.name}:\n\n`;
         displayIndex = 0;
         for (const birthday of next5) {
             const member = await interaction.guild.members.fetch(birthday.userId).catch(() => null);
@@ -60,20 +60,20 @@ export default {
 
             let timeUntil = '';
             if (birthday.daysUntil === 0) {
-                timeUntil = '🎉 **Today!**';
+                timeUntil = ' **Today!**';
             } else if (birthday.daysUntil === 1) {
-                timeUntil = '📅 **Tomorrow!**';
+                timeUntil = ' **Tomorrow!**';
             } else {
                 timeUntil = `In ${birthday.daysUntil} day${birthday.daysUntil > 1 ? 's' : ''}`;
             }
 
-            birthdayList += `${displayIndex}. **${member.displayName}**\n<@${birthday.userId}>\n📅 **Date:** ${birthday.monthName} ${birthday.day}\n⏰ **Time:** ${timeUntil}\n\n`;
+            birthdayList += `${displayIndex}. **${member.displayName}**\n<@${birthday.userId}>\n **Date:** ${birthday.monthName} ${birthday.day}\n **Time:** ${timeUntil}\n\n`;
         }
 
         birthdayList += `Use /birthday set to add your birthday!`;
 
         const embed = new EmbedBuilder()
-            .setColor(0x00FF00)
+            .setColor('#D9D9D9')
             .setTitle('Next 5 Upcoming Birthdays')
             .setDescription(birthdayList);
 

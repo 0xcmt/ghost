@@ -20,9 +20,9 @@ function buildSharedTodoViewPayload(listData, listId, guild) {
     return {
       embeds: [
         successEmbed(
-          `📋 **${listData.name}**\n\n` +
-          `👑 **Owner:** ${ownerName}\n` +
-          `👥 **Members:** ${memberList}\n\n` +
+          ` **${listData.name}**\n\n` +
+          ` **Owner:** ${ownerName}\n` +
+          ` **Members:** ${memberList}\n\n` +
           '*This list is currently empty. Use the "Add Task" button to add tasks!*',
           `Shared List (ID: \`${listId}\`)`
         )
@@ -32,15 +32,15 @@ function buildSharedTodoViewPayload(listData, listId, guild) {
           new ButtonBuilder()
             .setCustomId(`shared_todo_add_${listId}`)
             .setLabel('Add Task')
-            .setStyle(ButtonStyle.Primary),
+            .setStyle(ButtonStyle.Secondary),
           new ButtonBuilder()
             .setCustomId(`shared_todo_complete_${listId}`)
             .setLabel('Complete Task')
-            .setStyle(ButtonStyle.Success),
+            .setStyle(ButtonStyle.Secondary),
           new ButtonBuilder()
             .setCustomId(`shared_todo_remove_${listId}`)
             .setLabel('Remove Task')
-            .setStyle(ButtonStyle.Danger)
+            .setStyle(ButtonStyle.Secondary)
         )
       ]
     };
@@ -48,7 +48,7 @@ function buildSharedTodoViewPayload(listData, listId, guild) {
 
   const taskList = tasks
     .map(task =>
-      `${task.completed ? '✅' : '📝'} #${task.id} ${task.text} ` +
+      `${task.completed ? '' : ''} #${task.id} ${task.text} ` +
       `\`[${new Date(task.createdAt).toLocaleDateString()}]` +
       (task.completed ? ` • Completed by <@${task.completedBy}>` : '') + '`'
     )
@@ -57,9 +57,9 @@ function buildSharedTodoViewPayload(listData, listId, guild) {
   return {
     embeds: [
       successEmbed(
-        `📋 **${listData.name}**\n\n` +
-        `👑 **Owner:** ${ownerName}\n` +
-        `👥 **Members:** ${memberList}\n\n` +
+        ` **${listData.name}**\n\n` +
+        ` **Owner:** ${ownerName}\n` +
+        ` **Members:** ${memberList}\n\n` +
         `**Tasks:**\n${taskList}`,
         `Shared List (ID: \`${listId}\`)`
       )
@@ -69,15 +69,15 @@ function buildSharedTodoViewPayload(listData, listId, guild) {
         new ButtonBuilder()
           .setCustomId(`shared_todo_add_${listId}`)
           .setLabel('Add Task')
-          .setStyle(ButtonStyle.Primary),
+          .setStyle(ButtonStyle.Secondary),
         new ButtonBuilder()
           .setCustomId(`shared_todo_complete_${listId}`)
           .setLabel('Complete Task')
-          .setStyle(ButtonStyle.Success),
+          .setStyle(ButtonStyle.Secondary),
         new ButtonBuilder()
           .setCustomId(`shared_todo_remove_${listId}`)
           .setLabel('Remove Task')
-          .setStyle(ButtonStyle.Danger)
+          .setStyle(ButtonStyle.Secondary)
       )
     ]
   };

@@ -146,12 +146,10 @@ async function handleAddNote(interaction, targetUser, notes, guildId) {
     const notesKey = getUserNotesKey(guildId, targetUser.id);
     await setInDb(notesKey, notes);
 
-    const typeInfo = getNoteTypeInfo(type);
-
     return InteractionHelper.safeReply(interaction, {
         embeds: [
             successEmbed(
-                `${typeInfo.emoji} Note Added`,
+                `Note Added: ${type.toUpperCase()}`,
                 `Added a **${type}** note for **${targetUser.tag}**:\n\n` +
                 `> ${note}\n\n` +
                 `**Moderator:** ${interaction.user.tag}\n` +
@@ -166,7 +164,7 @@ async function handleViewNotes(interaction, targetUser, notes) {
         return InteractionHelper.safeReply(interaction, {
             embeds: [
                 infoEmbed(
-                    "📝 No Notes",
+                    "No Notes",
                     `There are no notes for **${targetUser.tag}**.`
                 ),
             ],
@@ -178,9 +176,8 @@ async function handleViewNotes(interaction, targetUser, notes) {
     let description = `**Notes for ${targetUser.tag} (${targetUser.id}):**\n\n`;
     
     sortedNotes.forEach((note, index) => {
-        const typeInfo = getNoteTypeInfo(note.type);
         const date = new Date(note.timestamp).toLocaleDateString();
-        description += `${typeInfo.emoji} **Note #${index + 1}** (${note.type}) - ${date}\n`;
+        description += `**Note #${index + 1}** (${note.type}) - ${date}\n`;
         description += `> ${note.content}\n`;
         description += `*Added by ${note.author}*\n\n`;
     });
@@ -192,7 +189,7 @@ async function handleViewNotes(interaction, targetUser, notes) {
     return InteractionHelper.safeReply(interaction, {
         embeds: [
             infoEmbed(
-                `📝 User Notes (${notes.length})`,
+                `User Notes (${notes.length})`,
                 description
             )
         ]
@@ -216,12 +213,10 @@ async function handleRemoveNote(interaction, targetUser, notes, guildId) {
     const notesKey = getUserNotesKey(guildId, targetUser.id);
     await setInDb(notesKey, notes);
 
-    const typeInfo = getNoteTypeInfo(removedNote.type);
-
     return InteractionHelper.safeReply(interaction, {
         embeds: [
             successEmbed(
-                `${typeInfo.emoji} Note Removed`,
+                `Note Removed: ${removedNote.type.toUpperCase()}`,
                 `Removed note #${index + 1} from **${targetUser.tag}**:\n\n` +
                 `> ${removedNote.content}\n\n` +
                 `**Remaining Notes:** ${notes.length}`
@@ -252,20 +247,9 @@ async function handleClearNotes(interaction, targetUser, notes, guildId) {
     return InteractionHelper.safeReply(interaction, {
         embeds: [
             successEmbed(
-                "🗑️ Notes Cleared",
+                "Notes Cleared",
                 `Cleared **${noteCount}** notes from **${targetUser.tag}**.`
             )
         ]
     });
-}
-
-function getNoteTypeInfo(type) {
-    const types = {
-        warning: { emoji: "⚠️", color: "#FF6B6B" },
-        positive: { emoji: "✅", color: "#51CF66" },
-        neutral: { emoji: "📝", color: "#74C0FC" },
-        alert: { emoji: "🚨", color: "#FFD43B" }
-    };
-    
-    return types[type] || types.neutral;
 }

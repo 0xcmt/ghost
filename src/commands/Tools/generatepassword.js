@@ -90,7 +90,6 @@ export default {
         }
 
         let strength = 'Weak';
-        let strengthEmoji = '🔴';
         let strengthColor = getColor('error');
 
         const hasLower = /[a-z]/.test(password);
@@ -115,27 +114,23 @@ export default {
 
         if (score > 80) {
             strength = 'Very Strong';
-            strengthEmoji = '🟢';
             strengthColor = getColor('success');
         } else if (score > 60) {
             strength = 'Strong';
-            strengthEmoji = '🟢';
             strengthColor = getColor('success');
         } else if (score > 40) {
             strength = 'Good';
-            strengthEmoji = '🟡';
             strengthColor = getColor('warning');
         } else if (score > 20) {
             strength = 'Weak';
-            strengthEmoji = '🟠';
             strengthColor = getColor('warning');
         }
 
         const embed = successEmbed(
-            '🔑 Generated Password',
+            'Generated Password',
             `**Password:** ||\`${password}\`||\n` +
             `**Length:** ${password.length} characters\n` +
-            `**Strength:** ${strengthEmoji} ${strength}\n` +
+            `**Strength:** ${strength}\n` +
             `**Contains:** ${hasLower ? 'Lowercase' : ''}${hasUpper ? ', Uppercase' : ''}${hasNumber ? ', Numbers' : ''}${hasSymbol ? ', Symbols' : ''}`
         ).setColor(strengthColor);
 

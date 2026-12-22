@@ -19,12 +19,12 @@ export default {
 
       if (usernameChanged) {
         fields.push({
-          name: '🏷️ Old Username',
+          name: 'Old Username',
           value: oldUser.username,
           inline: true
         });
         fields.push({
-          name: '🏷️ New Username',
+          name: 'New Username',
           value: newUser.username,
           inline: true
         });
@@ -32,12 +32,12 @@ export default {
 
       if (discriminatorChanged) {
         fields.push({
-          name: '🔢 Old Tag',
+          name: 'Old Tag',
           value: `#${oldUser.discriminator}`,
           inline: true
         });
         fields.push({
-          name: '🔢 New Tag',
+          name: 'New Tag',
           value: `#${newUser.discriminator}`,
           inline: true
         });
@@ -56,7 +56,7 @@ export default {
             userId: newUser.id,
             fields: [
               {
-                name: '👤 User',
+                name: 'User',
                 value: `${newUser.tag} (${newUser.id})`,
                 inline: true
               },

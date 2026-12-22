@@ -85,8 +85,8 @@ function getBotPresenceText() {
 function getThemeColorLines() {
     const colors = botConfig.embeds.colors;
     return [
-        `🎨 Primary \`${colors.primary}\` · Success \`${colors.success}\``,
-        `⚠️ Warning \`${colors.warning}\` · Error \`${colors.error}\``,
+        ` Primary \`${colors.primary}\` · Success \`${colors.success}\``,
+        ` Warning \`${colors.warning}\` · Error \`${colors.error}\``,
     ].join('\n');
 }
 
@@ -94,42 +94,42 @@ function buildDashboardEmbed(config, guild) {
     const setupDone = config.setupWizardCompleted;
 
     return createEmbed({
-        title: '⚙️ Server Configuration',
+        title: 'Server Configuration',
         description: `Core settings for **${guild.name}**. Pick an option below or run the setup wizard.`,
         color: 'info',
         fields: [
             {
-                name: '⌨️ Server Prefix',
+                name: 'Server Prefix',
                 value: `\`${config.prefix || getCommandPrefix()}\``,
                 inline: true,
             },
             {
-                name: '🛡️ Moderator Role',
+                name: 'Moderator Role',
                 value: formatRoleMention(guild, config.modRole),
                 inline: true,
             },
             {
-                name: '📋 Log Channel',
+                name: 'Log Channel',
                 value: formatChannelMention(guild, config.logging?.channels?.audit),
                 inline: true,
             },
             {
-                name: '💚 Bot Status',
+                name: 'Bot Status',
                 value: getBotPresenceText(),
                 inline: false,
             },
             {
-                name: '🎨 Embed Theme',
+                name: 'Embed Theme',
                 value: `${getThemeColorLines()}\n-# Colors are set in bot config and apply globally.`,
                 inline: false,
             },
             {
-                name: '⚡ Command Access',
-                value: 'Use `/commands dashboard` to enable or disable commands and subcommands.',
+                name: 'Command Access',
+                value: 'Use`/commands dashboard` to enable or disable commands and subcommands.',
                 inline: false,
             },
             {
-                name: `${setupDone ? '✅' : '📝'} Setup`,
+                name: `${setupDone ?'' : ''} Setup`,
                 value: setupDone
                     ? 'Setup wizard completed — re-run anytime to update settings.'
                     : 'Run the setup wizard to configure your server quickly.',
@@ -144,23 +144,23 @@ function buildSettingsSelect(guildId) {
     return new ActionRowBuilder().addComponents(
         new StringSelectMenuBuilder()
             .setCustomId(`${DASHBOARD_CUSTOM_ID}:${guildId}`)
-            .setPlaceholder('⚙️ Select a setting to edit...')
+            .setPlaceholder('Select a setting to edit...')
             .addOptions(
                 new StringSelectMenuOptionBuilder()
                     .setLabel('Server Prefix')
                     .setDescription('Change the text command prefix')
                     .setValue('prefix')
-                    .setEmoji('⌨️'),
+                    ,
                 new StringSelectMenuOptionBuilder()
                     .setLabel('Moderator Role')
                     .setDescription('Role used for moderation commands')
                     .setValue('modRole')
-                    .setEmoji('🛡️'),
+                    ,
                 new StringSelectMenuOptionBuilder()
                     .setLabel('Log Channel')
                     .setDescription('Channel for system log messages')
                     .setValue('logChannelId')
-                    .setEmoji('📋'),
+                    ,
             ),
     );
 }
@@ -170,8 +170,8 @@ function buildButtonRow(config, guildId) {
         new ButtonBuilder()
             .setCustomId(`${WIZARD_BUTTON_ID}:${guildId}`)
             .setLabel(config.setupWizardCompleted ? 'Re-run Setup Wizard' : 'Start Setup Wizard')
-            .setEmoji('📝')
-            .setStyle(config.setupWizardCompleted ? ButtonStyle.Secondary : ButtonStyle.Success),
+
+            .setStyle(ButtonStyle.Secondary),
     );
 }
 
@@ -346,8 +346,8 @@ async function runSetupWizard(buttonInteraction, config, guild, client, rootInte
         try {
             await dmChannel.send({
                 embeds: [createEmbed({
-                    title: '📝 Setup Wizard',
-                    description: 'Answer each question in this DM.\n\n• Type `skip` to keep the current value\n• Type `cancel` to stop the wizard',
+                    title: 'Setup Wizard',
+                    description: 'Answer each question in this DM.\n\n• Type`skip` to keep the current value\n• Type `cancel` to stop the wizard',
                     color: 'info',
                 })],
             });
@@ -441,7 +441,7 @@ async function runSetupWizard(buttonInteraction, config, guild, client, rootInte
                 : 'No changes were applied.');
 
         const summaryEmbed = createEmbed({
-            title: wizardCancelled ? `⚠️ ${summaryTitle}` : `✅ ${summaryTitle}`,
+            title: wizardCancelled ? ` ${summaryTitle}` : ` ${summaryTitle}`,
             description: summaryBody,
             color: wizardCancelled ? 'warning' : (errors.length > 0 ? 'warning' : 'success'),
         });
@@ -470,7 +470,7 @@ async function showSettingModal(selectInteraction, guildId, setting) {
     if (setting === 'logChannelId') {
         const modal = new ModalBuilder()
             .setCustomId(modalCustomId)
-            .setTitle('📋 Update Log Channel');
+            .setTitle('Update Log Channel');
 
         const channelSelect = new ChannelSelectMenuBuilder()
             .setCustomId('log_channel')
@@ -493,7 +493,7 @@ async function showSettingModal(selectInteraction, guildId, setting) {
     if (setting === 'modRole') {
         const modal = new ModalBuilder()
             .setCustomId(modalCustomId)
-            .setTitle('🛡️ Update Moderator Role');
+            .setTitle('Update Moderator Role');
 
         const roleSelect = new RoleSelectMenuBuilder()
             .setCustomId('mod_role')

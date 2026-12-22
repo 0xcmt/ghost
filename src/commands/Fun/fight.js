@@ -26,7 +26,7 @@ export default {
 
     if (challenger.id === opponent.id) {
       const embed = warningEmbed(
-        "⚔️ Invalid Challenge",
+        " Invalid Challenge",
         `**${challenger.username}**, you can't fight yourself! That's a draw before it even starts.`
       );
       return await InteractionHelper.safeEditReply(interaction, { embeds: [embed] });
@@ -34,7 +34,7 @@ export default {
 
     if (opponent.bot) {
       const embed = warningEmbed(
-        "⚔️ Invalid Opponent",
+        " Invalid Opponent",
         "You can't fight bots! Challenge a real person instead."
       );
       return await InteractionHelper.safeEditReply(interaction, { embeds: [embed] });
@@ -47,7 +47,7 @@ export default {
 
     const log = [];
     log.push(
-      `💥 **${challenger.username}** challenges **${opponent.username}** to a duel! (Best of ${rounds} rounds)`,
+      ` **${challenger.username}** challenges **${opponent.username}** to a duel! (Best of ${rounds} rounds)`,
     );
 
     for (let i = 1; i <= rounds; i++) {
@@ -65,7 +65,7 @@ export default {
     }
 
     const outcomeText = log.join("\n");
-    const winnerText = `👑 **${winner.username}** has defeated ${loser.username} and claims the victory!`;
+    const winnerText = ` **${winner.username}** has defeated ${loser.username} and claims the victory!`;
     const fullDescription = `${outcomeText}\n\n${winnerText}`;
 
     const description = fullDescription.length <= EMBED_DESCRIPTION_LIMIT
@@ -73,7 +73,7 @@ export default {
       : `${fullDescription.slice(0, EMBED_DESCRIPTION_LIMIT - 15)}\n\n...`;
 
     const embed = successEmbed(
-      "🏆 Duel Complete!",
+      " Duel Complete!",
       description
     );
 

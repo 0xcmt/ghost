@@ -265,9 +265,9 @@ export default {
                         return await InteractionHelper.safeEditReply(interaction, {
                                 embeds: [
                                     successEmbed(
-                                        `📋 **${listData.name}**\n\n` +
-                                        `👑 **Owner:** ${ownerName}\n` +
-                                        `👥 **Members:** ${memberList}\n\n` +
+                                        ` **${listData.name}**\n\n` +
+                                        ` **Owner:** ${ownerName}\n` +
+                                        ` **Members:** ${memberList}\n\n` +
                                         `*This list is currently empty. Use the "Add Task" button to add tasks!*`,
                                         `Shared List (ID: \`${listId}\`)`
                                     )
@@ -277,15 +277,15 @@ export default {
                                         new ButtonBuilder()
                                             .setCustomId(`shared_todo_add_${listId}`)
                                             .setLabel('Add Task')
-                                            .setStyle(ButtonStyle.Primary),
+                                            .setStyle(ButtonStyle.Secondary),
                                         new ButtonBuilder()
                                             .setCustomId(`shared_todo_complete_${listId}`)
                                             .setLabel('Complete Task')
-                                            .setStyle(ButtonStyle.Success),
+                                            .setStyle(ButtonStyle.Secondary),
                                         new ButtonBuilder()
                                             .setCustomId(`shared_todo_remove_${listId}`)
                                             .setLabel('Remove Task')
-                                            .setStyle(ButtonStyle.Danger)
+                                            .setStyle(ButtonStyle.Secondary)
                                     )
                                 ]
                             });
@@ -293,7 +293,7 @@ export default {
 
                     const taskList = listData.tasks
                         .map(task => 
-                            `${task.completed ? '✅' : '📝'} #${task.id} ${task.text}` +
+                            `${task.completed ? '' : ''} #${task.id} ${task.text}` +
                             `\`[${new Date(task.createdAt).toLocaleDateString()}]` +
                             (task.completed ? `• Completed by ${task.completedBy}` : '') + '`'
                         )
@@ -307,9 +307,9 @@ export default {
                     const owner = interaction.guild.members.cache.get(listData.creatorId);
                     const ownerName = owner ? owner.user.username : `<@${listData.creatorId}>`;
 
-                    const fullListDisplay = `📋 **${listData.name}**\n\n` +
-                        `👑 **Owner:** ${ownerName}\n` +
-                        `👥 **Members:** ${memberList}\n\n` +
+                    const fullListDisplay = ` **${listData.name}**\n\n` +
+                        ` **Owner:** ${ownerName}\n` +
+                        ` **Members:** ${memberList}\n\n` +
                         `**Tasks:**\n${taskList}`;
 
                     return await InteractionHelper.safeEditReply(interaction, {
@@ -321,15 +321,15 @@ export default {
                                 new ButtonBuilder()
                                     .setCustomId(`shared_todo_add_${listId}`)
                                     .setLabel('Add Task')
-                                    .setStyle(ButtonStyle.Primary),
+                                    .setStyle(ButtonStyle.Secondary),
                                 new ButtonBuilder()
                                     .setCustomId(`shared_todo_complete_${listId}`)
                                     .setLabel('Complete Task')
-                                    .setStyle(ButtonStyle.Success),
+                                    .setStyle(ButtonStyle.Secondary),
                                 new ButtonBuilder()
                                     .setCustomId(`shared_todo_remove_${listId}`)
                                     .setLabel('Remove Task')
-                                    .setStyle(ButtonStyle.Danger)
+                                    .setStyle(ButtonStyle.Secondary)
                             )
                         ]
                     });
@@ -442,7 +442,7 @@ export default {
 
                 const taskList = userData.tasks
                     .map(task => 
-                        `${task.completed ? '✅' : '📝'} #${task.id} ${task.text}` +
+                        `${task.completed ? '' : ''} #${task.id} ${task.text}` +
                         `\`[${new Date(task.createdAt).toLocaleDateString()}\``
                     )
                     .join('\n');

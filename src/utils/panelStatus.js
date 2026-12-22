@@ -47,20 +47,20 @@ export function formatPanelStatusField(panelStatus, { repostHint = 'Repost Panel
 
     if (panelStatus.exists) {
         return panelStatus.message?.url
-            ? `✅ Active — [view panel](${panelStatus.message.url})`
-            : '✅ Active';
+            ? ` Active — [view panel](${panelStatus.message.url})`
+            : ' Active';
     }
 
     if (panelStatus.reason === 'channel_missing') {
-        return '⚠️ Panel channel missing or deleted';
+        return ' Panel channel missing or deleted';
     }
 
     if (panelStatus.reason === 'panel_deleted') {
-        return `⚠️ Panel message was deleted — use **${repostHint}** below`;
+        return ` Panel message was deleted — use **${repostHint}** below`;
     }
 
     if (panelStatus.reason === 'no_channel') {
-        return '⚠️ No panel channel configured';
+        return ' No panel channel configured';
     }
 
     return '`Unknown`';

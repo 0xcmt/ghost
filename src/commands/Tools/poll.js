@@ -1,10 +1,11 @@
-import { SlashCommandBuilder, MessageFlags } from 'discord.js';
-import { createEmbed, errorEmbed, successEmbed, infoEmbed, warningEmbed } from '../../utils/embeds.js';
+import { ActionRowBuilder, MessageFlags, SlashCommandBuilder, StringSelectMenuBuilder, StringSelectMenuOptionBuilder } from 'discord.js';
 import { logger } from '../../utils/logger.js';
-import { getColor } from '../../config/bot.js';
 import { InteractionHelper } from '../../utils/interactionHelper.js';
-const EMOJIS = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣', '🔟'];
+import { getPollKey } from '../../utils/database/keys.js';
+import { buildPollEmbed } from '../../utils/polls.js';
+
 const MAX_OPTIONS = 10;
+
 export default {
     data: new SlashCommandBuilder()
         .setName('poll')
@@ -55,10 +56,10 @@ export default {
                 .setRequired(false))
         .addBooleanOption(option =>
             option.setName('anonymous')
-                .setDescription('Make the poll anonymous (default: false)')
+                .setDescription('Do not record voter IDs')
                 .setRequired(false)),
 
-    async execute(interaction) {
+    async execute(interaction, _guildConfig, client) {
         const deferSuccess = await InteractionHelper.safeDefer(interaction, { flags: MessageFlags.Ephemeral });
         if (!deferSuccess) {
             logger.warn(`Poll interaction defer failed`, {
@@ -82,31 +83,37 @@ export default {
             throw new Error("You must provide at least 2 options for the poll.");
         }
 
-        let description = `**${question}**\n\n`;
-        options.forEach((option, index) => {
-            description += `${EMOJIS[index]} ${option}\n`;
+        const pollId = interaction.id;
+        const poll = {
+            question,
+            options,
+            anonymous: isAnonymous,
+            counts: options.map(() => 0),
+            votes: isAnonymous ? null : {},
+        };
+        const menu = new StringSelectMenuBuilder()
+            .setCustomId(`poll_vote:${pollId}`)
+            .setPlaceholder('Cast your vote')
+            .setMinValues(1)
+            .setMaxValues(1)
+            .addOptions(options.map((option, index) =>
+                new StringSelectMenuOptionBuilder()
+                    .setLabel(`${index + 1}. ${option}`.slice(0, 100))
+                    .setValue(String(index)),
+            ));
+
+        const message = await interaction.channel.send({
+            embeds: [buildPollEmbed(poll)],
+            components: [new ActionRowBuilder().addComponents(menu)],
+        });
+        await client.db.set(getPollKey(interaction.guildId || interaction.channelId, pollId), {
+            ...poll,
+            channelId: message.channelId,
+            messageId: message.id,
         });
 
-        if (isAnonymous) {
-            description += '\n*This is an anonymous poll. Votes are not tracked to users.*';
-        } else {
-            description += '\n*React with the emoji to vote!*';
-        }
-
-        const embed = successEmbed(
-            `📊 ${isAnonymous ? 'Anonymous ' : ''}Poll`,
-            description
-        );
-
-        const message = await interaction.channel.send({ embeds: [embed] });
-
-        for (let i = 0; i < options.length; i++) {
-            await message.react(EMOJIS[i]);
-            await new Promise(resolve => setTimeout(resolve, 500));
-        }
-
         await InteractionHelper.safeEditReply(interaction, {
-            content: '✅ Poll created successfully!',
+            content: 'Poll created.',
         });
     },
 };

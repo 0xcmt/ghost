@@ -44,7 +44,7 @@ function buildDashboardEmbed(cfg, guild, conflictSummary = '') {
     }
 
     const embed = new EmbedBuilder()
-        .setTitle('🤖 Auto-Verification Dashboard')
+        .setTitle('Auto-Verification Dashboard')
         .setDescription(`Manage auto-verification settings for **${guild.name}**.\nSelect an option below to modify a setting.`)
         .setColor(getColor('info'))
         .addFields(
@@ -74,12 +74,12 @@ function buildSelectMenu(guildId) {
                 .setLabel('Change Role')
                 .setDescription('Select the role to assign automatically')
                 .setValue('role')
-                .setEmoji('🏷️'),
+                ,
             new StringSelectMenuOptionBuilder()
                 .setLabel('Edit Account Age Days')
                 .setDescription('Set minimum account age in days')
                 .setValue('account_age')
-                .setEmoji('📅'),
+                ,
         );
 }
 
@@ -89,14 +89,14 @@ function buildButtonRow(cfg, guildId, disabled = false) {
         new ButtonBuilder()
             .setCustomId(`autoverify_cfg_criteria_${guildId}`)
             .setLabel('Change Criteria')
-            .setStyle(ButtonStyle.Primary)
-            .setEmoji('🎯')
+            .setStyle(ButtonStyle.Secondary)
+
             .setDisabled(disabled),
         new ButtonBuilder()
             .setCustomId(`autoverify_cfg_toggle_${guildId}`)
             .setLabel('Auto-Verification')
-            .setStyle(autoVerifyOn ? ButtonStyle.Success : ButtonStyle.Danger)
-            .setEmoji('🤖')
+            .setStyle(ButtonStyle.Secondary)
+
             .setDisabled(disabled),
     );
 }
@@ -154,13 +154,13 @@ export default {
                 if (autoRoleConfigured) blockingMessage.push('AutoRole is configured');
 
                 const blockingText = blockingMessage.length > 0 
-                    ? `\n\n⚠️ **To enable AutoVerify, you must first disable:**\n${blockingMessage.map(msg =>`• ${msg}`).join('\n')}`
+                    ? `\n\n **To enable AutoVerify, you must first disable:**\n${blockingMessage.map(msg =>`• ${msg}`).join('\n')}`
                     : '';
 
                 return await InteractionHelper.safeReply(interaction, {
                     embeds: [
                         new EmbedBuilder()
-                            .setTitle('🤖 Auto-Verification Dashboard')
+                            .setTitle('Auto-Verification Dashboard')
                             .setDescription(`Auto-verification is not yet configured.${blockingText}\n\nUse \`/autoverify setup\` to configure it.`)
                             .setColor(getColor('warning'))
                             .setFooter({ text: 'Dashboard closes after 10 minutes of inactivity' })
@@ -262,7 +262,7 @@ export default {
                         await btnInteraction.followUp({
                             embeds: [
                                 successEmbed(
-                                    '✅ Status Updated',
+                                    ' Status Updated',
                                     `Auto-verification is now **${guildConfig.verification.autoVerify.enabled ? 'enabled' : 'disabled'}**.`,
                                 ),
                             ],

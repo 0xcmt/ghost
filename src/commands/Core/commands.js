@@ -31,7 +31,7 @@ function buildCategoryChoices(client) {
     .sort((a, b) => a.displayName.localeCompare(b.displayName))
     .slice(0, 25)
     .map((category) => ({
-      name: `${category.icon} ${category.displayName}`.slice(0, 100),
+      name: category.displayName.slice(0, 100),
       value: category.key,
     }));
 }

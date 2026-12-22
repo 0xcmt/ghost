@@ -21,7 +21,7 @@ export default {
         if (!guildId || !channelId) {
             await InteractionHelper.safeReply(interaction, {
                 embeds: [buildEmbed(
-                    '⚠️ Invalid Feedback Submission',
+                    ' Invalid Feedback Submission',
                     'This feedback form appears to be malformed.',
                     getColor('error'),
                 )],
@@ -34,7 +34,7 @@ export default {
         if (!comment) {
             await InteractionHelper.safeReply(interaction, {
                 embeds: [buildEmbed(
-                    '⚠️ Empty Feedback',
+                    ' Empty Feedback',
                     'Please enter a comment before submitting your feedback.',
                     getColor('warning'),
                 )],
@@ -58,7 +58,7 @@ export default {
         if (!ticketData) {
             await InteractionHelper.safeEditReply(interaction, {
                 embeds: [buildEmbed(
-                    '⚠️ Ticket Not Found',
+                    ' Ticket Not Found',
                     'Could not find the ticket associated with this feedback.',
                     getColor('error'),
                 )],
@@ -69,7 +69,7 @@ export default {
         if (interaction.user.id !== ticketData.userId) {
             await InteractionHelper.safeEditReply(interaction, {
                 embeds: [buildEmbed(
-                    '❌ Not Allowed',
+                    ' Not Allowed',
                     'Only the ticket creator can submit feedback for this ticket.',
                     getColor('error'),
                 )],
@@ -105,7 +105,7 @@ export default {
 
         await InteractionHelper.safeEditReply(interaction, {
             embeds: [buildEmbed(
-                '✅ Feedback Submitted',
+                ' Feedback Submitted',
                 'Your written feedback has been recorded. Thank you for helping us improve!',
                 getColor('success'),
             )],

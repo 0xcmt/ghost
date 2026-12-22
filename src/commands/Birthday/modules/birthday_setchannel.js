@@ -7,7 +7,7 @@ export default {
     async execute(interaction, config, client) {
         if (!interaction.member.permissions.has(PermissionsBitField.Flags.ManageGuild)) {
             const embed = new EmbedBuilder()
-                .setColor(0xFF0000)
+                .setColor('#595959')
                 .setTitle('Permission Denied')
                 .setDescription('You need **Manage Server** permissions to configure the birthday channel.');
             return InteractionHelper.safeReply(interaction, {
@@ -25,7 +25,7 @@ export default {
                 guildConfig.birthdayChannelId = channel.id;
                 await setGuildConfig(client, guildId, guildConfig);
                 const embed = new EmbedBuilder()
-                    .setColor(0x00FF00)
+                    .setColor('#D9D9D9')
                     .setTitle('Birthday Announcements Enabled')
                     .setDescription(`Birthday announcements will now be posted in ${channel}.`);
                 return InteractionHelper.safeReply(interaction, {
@@ -36,7 +36,7 @@ export default {
                 guildConfig.birthdayChannelId = null;
                 await setGuildConfig(client, guildId, guildConfig);
                 const embed = new EmbedBuilder()
-                    .setColor(0xFFFF00)
+                    .setColor('#A6A6A6')
                     .setTitle('Birthday Announcements Disabled')
                     .setDescription('No channel provided — birthday announcements have been disabled.');
                 return InteractionHelper.safeReply(interaction, {
@@ -47,8 +47,8 @@ export default {
         } catch (error) {
             logger.error('birthday_setchannel error:', error);
             const embed = new EmbedBuilder()
-                .setColor(0xFF0000)
-                .setTitle('⚠️ Configuration Error')
+                .setColor('#595959')
+                .setTitle('Configuration Error')
                 .setDescription('Could not save the birthday channel configuration.');
             return InteractionHelper.safeReply(interaction, {
                 embeds: [embed],

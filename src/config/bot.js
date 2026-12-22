@@ -24,7 +24,7 @@ export const botConfig = {
     activities: [
       {
         name: "Custom Status", // required by Discord API, not shown in the client
-        state: "stalking",     // this is what people actually see
+        state: "Watching the server",
         type: 4,               // Custom
       },
     ],
@@ -68,9 +68,9 @@ export const botConfig = {
 
     // Embed colors by application status.
     statusColors: {
-      pending: "#FFA500",
-      approved: "#00FF00",
-      denied: "#FF0000",
+      pending: "#808080",
+      approved: "#D9D9D9",
+      denied: "#595959",
     },
 
     // How long users must wait before submitting another application (hours).
@@ -93,55 +93,54 @@ export const botConfig = {
   embeds: {
     colors: {
       // Main brand colors.
-      primary: "#336699",
-      secondary: "#2F3136",
+      primary: "#111111",
+      secondary: "#2B2B2B",
 
       // Standard status colors for success/error/warning/info messages.
-      success: "#57F287",
-      error: "#ED4245",
-      warning: "#FEE75C",
-      info: "#3498DB",
+      success: "#D9D9D9",
+      error: "#595959",
+      warning: "#A6A6A6",
+      info: "#F2F2F2",
 
       // Neutral utility colors.
       light: "#FFFFFF",
-      dark: "#202225",
-      gray: "#99AAB5",
+      dark: "#111111",
+      gray: "#808080",
 
       // Discord-style palette shortcuts.
-      blurple: "#5865F2",
-      green: "#57F287",
-      yellow: "#FEE75C",
-      fuchsia: "#EB459E",
-      red: "#ED4245",
+      blurple: "#666666",
+      green: "#D9D9D9",
+      yellow: "#A6A6A6",
+      fuchsia: "#BFBFBF",
+      red: "#595959",
       black: "#000000",
 
       // Feature-specific colors.
       giveaway: {
-        active: "#57F287",
-        ended: "#ED4245",
+        active: "#D9D9D9",
+        ended: "#595959",
       },
       ticket: {
-        open: "#57F287",
-        claimed: "#FAA61A",
-        closed: "#ED4245",
-        pending: "#99AAB5",
+        open: "#D9D9D9",
+        claimed: "#A6A6A6",
+        closed: "#595959",
+        pending: "#808080",
       },
-      economy: "#F1C40F",
-      birthday: "#E91E63",
-      moderation: "#9B59B6",
+      birthday: "#A6A6A6",
+      moderation: "#595959",
 
       // Ticket priority color mapping.
       priority: {
-        none: "#95A5A6",
-        low: "#3498db",
-        medium: "#2ecc71",
-        high: "#f1c40f",
-        urgent: "#e74c3c",
+        none: "#808080",
+        low: "#666666",
+        medium: "#BFBFBF",
+        high: "#A6A6A6",
+        urgent: "#333333",
       },
     },
     footer: {
       // Default footer text used in bot embeds.
-      text: "Titan Bot",
+      text: "Simon \"Ghost\" Riley",
       // Footer icon URL (null = no icon).
       icon: null,
     },
@@ -153,60 +152,6 @@ export const botConfig = {
       icon: null,
       url: null,
     },
-  },
-
-  // =========================
-  // ECONOMY SETTINGS
-  // =========================
-  economy: {
-    currency: {
-      // Currency display name.
-      name: "coins",
-      // Plural display name.
-      namePlural: "coins",
-      // Currency symbol shown in balances.
-      symbol: "$",
-    },
-
-    // Starting balance for new users.
-    startingBalance: 0,
-
-    // Maximum bank amount before upgrades (if upgrades are used).
-    baseBankCapacity: 100000,
-
-    // Daily reward amount.
-    dailyAmount: 100,
-
-    // Work command random payout range.
-    workMin: 10,
-    workMax: 100,
-
-    // Beg command random payout range.
-    begMin: 5,
-    begMax: 50,
-
-    // Command cooldowns (milliseconds).
-    cooldowns: {
-      daily: 24 * 60 * 60 * 1000,
-      work: 60 * 60 * 1000,
-      crime: 2 * 60 * 60 * 1000,
-      rob: 4 * 60 * 60 * 1000,
-    },
-
-    // Chance to succeed when robbing (0.4 = 40%).
-    robSuccessRate: 0.4,
-
-    // Jail time after failed rob (milliseconds).
-    // 3600000 = 1 hour.
-    robFailJailTime: 3600000,
-  },
-
-  // =========================
-  // SHOP SETTINGS
-  // =========================
-  // Add shop defaults here when needed.
-  shop: {
-
   },
 
   // =========================
@@ -222,28 +167,23 @@ export const botConfig = {
     // Priority options users/staff can assign.
     priorities: {
       none: {
-        emoji: "⚪",
-        color: "#95A5A6",
+        color: "#808080",
         label: "None",
       },
       low: {
-        emoji: "🟢",
-        color: "#2ECC71",
+        color: "#666666",
         label: "Low",
       },
       medium: {
-        emoji: "🟡",
-        color: "#F1C40F",
+        color: "#BFBFBF",
         label: "Medium",
       },
       high: {
-        emoji: "🔴",
-        color: "#E74C3C",
+        color: "#A6A6A6",
         label: "High",
       },
       urgent: {
-        emoji: "🚨",
-        color: "#E91E63",
+        color: "#333333",
         label: "Urgent",
       },
     },
@@ -404,25 +344,25 @@ export const botConfig = {
     },
     messages: {
       // Default response messages for counter actions.
-      created: "✅ Created counter **{name}**",
-      deleted: "🗑️ Deleted counter **{name}**",
-      updated: "🔄 Updated counter **{name}**",
+      created: "Created counter **{name}**",
+      deleted: "Deleted counter **{name}**",
+      updated: "Updated counter **{name}**",
     },
     types: {
       // Built-in counter types and how each count is calculated.
       members: {
-        name: "👥 Members",
+        name: "Members",
         description: "Total members in the server",
         getCount: (guild) => guild.memberCount.toString(),
       },
       bots: {
-        name: "🤖 Bots",
+        name: "Bots",
         description: "Total bot accounts in the server",
         getCount: (guild) =>
           guild.members.cache.filter((m) => m.user.bot).size.toString(),
       },
       members_only: {
-        name: "👤 Humans",
+        name: "Humans",
         description: "Total human members (non-bots)",
         getCount: (guild) =>
           guild.members.cache.filter((m) => !m.user.bot).size.toString(),
@@ -434,13 +374,12 @@ export const botConfig = {
   // GENERIC BOT MESSAGES
   // =========================
   messages: {
-    noPermission: "You do not have permission to use this command.",
-    cooldownActive: "Please wait {time} before using this command again.",
-    errorOccurred: "An error occurred while executing this command.",
-    missingPermissions:
-      "I am missing required permissions to perform this action.",
-    commandDisabled: "This command has been disabled.",
-    maintenanceMode: "The bot is currently in maintenance mode.",
+    noPermission: "You can't use this command.",
+    cooldownActive: "Try again in {time}.",
+    errorOccurred: "Command failed. Try again.",
+    missingPermissions: "I need more permissions.",
+    commandDisabled: "This command is disabled.",
+    maintenanceMode: "Ghost is under maintenance.",
   },
 
   // =========================
@@ -449,7 +388,6 @@ export const botConfig = {
   // Set any feature to `false` to disable it globally.
   features: {
     // Core systems.
-    economy: true,
     leveling: true,
     moderation: true,
     logging: true,
@@ -532,7 +470,6 @@ export const BotConfig = botConfig;
 const COMMAND_CATEGORY_FEATURE_MAP = {
   birthday: "birthday",
   community: "community",
-  economy: "economy",
   fun: "fun",
   giveaway: "giveaways",
   jointocreate: "joinToCreate",
@@ -621,7 +558,7 @@ export function getDefaultApplicationQuestions() {
   ).filter(Boolean);
 }
 
-export function getColor(path, fallback = "#99AAB5") {
+export function getColor(path, fallback = "#808080") {
   
   if (typeof path === "number") return path;
   if (typeof path === "string" && path.startsWith("#")) {

@@ -48,8 +48,8 @@ export default {
             return await replyUserError(interaction, {
                 type: ErrorTypes.VALIDATION,
                 message: '**Contains unsupported characters.**\n\n' +
-                    '✅ Supported: Numbers, decimals, + - * / ^ %, sin cos tan sqrt abs log exp, pi e, ()\n' +
-                    '❌ Not supported: Brackets, curly braces, and other symbols'
+                    ' Supported: Numbers, decimals, + - * / ^ %, sin cos tan sqrt abs log exp, pi e, ()\n' +
+                    ' Not supported: Brackets, curly braces, and other symbols'
             });
         }
 
@@ -67,7 +67,7 @@ export default {
                 return await replyUserError(interaction, {
                     type: ErrorTypes.VALIDATION,
                     message: '**Contains blocked code patterns.**\n\n' +
-                        '🚫 **Blocked:** import, require, eval, Function, setTimeout, setInterval, process, fs, document, window, fetch, loops, async/await\n\n' +
+                        ' **Blocked:** import, require, eval, Function, setTimeout, setInterval, process, fs, document, window, fetch, loops, async/await\n\n' +
                         'Code-like syntax is not allowed in calculations.'
                 });
             }
@@ -123,19 +123,19 @@ export default {
                 new ButtonBuilder()
                     .setCustomId(`calc_${interaction.id}_add`)
                     .setLabel("+")
-                    .setStyle(ButtonStyle.Primary),
+                    .setStyle(ButtonStyle.Secondary),
                 new ButtonBuilder()
                     .setCustomId(`calc_${interaction.id}_subtract`)
                     .setLabel("-")
-                    .setStyle(ButtonStyle.Primary),
+                    .setStyle(ButtonStyle.Secondary),
                 new ButtonBuilder()
                     .setCustomId(`calc_${interaction.id}_multiply`)
                     .setLabel("×")
-                    .setStyle(ButtonStyle.Primary),
+                    .setStyle(ButtonStyle.Secondary),
                 new ButtonBuilder()
                     .setCustomId(`calc_${interaction.id}_divide`)
                     .setLabel("÷")
-                    .setStyle(ButtonStyle.Primary),
+                    .setStyle(ButtonStyle.Secondary),
                 new ButtonBuilder()
                     .setCustomId(`calc_${interaction.id}_history`)
                     .setLabel("History")
@@ -143,7 +143,7 @@ export default {
             );
 
             const embed = successEmbed(
-                "🧮 Calculation Result",
+                " Calculation Result",
                 `**Expression:** \`${expression.replace(/`/g, "\`")}\`\n` +
                     `**Result:** \`${formattedResult}\`\n\n` +
                     `*Use the buttons below to perform operations with the result.*`,
@@ -193,7 +193,7 @@ export default {
                             .join("\n\n");
 
                         await i.followUp({
-                            content: `📜 **Your Calculation History**\n\n${historyText}`,
+                            content: `**Your Calculation History**\n\n${historyText}`,
                             flags: ["Ephemeral"],
                         });
                         return;
@@ -286,7 +286,7 @@ export default {
                         .editReply({
                             components: [disabledRow],
                             content:
-                                "⏱️ This calculator has expired. Use the command again to perform more calculations.",
+                                "This calculator has expired. Use the command again to perform more calculations.",
                         })
                         .catch(console.error);
                 } else {

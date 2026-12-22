@@ -14,7 +14,7 @@ export default {
         const result = await setBirthday(client, guildId, userId, month, day);
 
         const embed = new EmbedBuilder()
-            .setColor(0x00FF00)
+            .setColor('#D9D9D9')
             .setTitle('Birthday Set!')
             .setDescription(`Your birthday has been set to **${result.data.monthName} ${result.data.day}**!`);
 

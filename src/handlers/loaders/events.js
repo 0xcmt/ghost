@@ -33,10 +33,10 @@ export default async function loadEvents(client) {
 
             if (event.once) {
                 client.once(event.name, safeExecute);
-                logger.info(`✅ Registered once event: ${event.name}`);
+                logger.info(` Registered once event: ${event.name}`);
             } else {
                 client.on(event.name, safeExecute);
-                logger.info(`✅ Registered event: ${event.name}`);
+                logger.info(` Registered event: ${event.name}`);
             }
         } catch (error) {
             logger.error(`Error loading event ${file}:`, error);

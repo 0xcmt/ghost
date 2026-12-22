@@ -25,13 +25,7 @@ function getApplicationStatusPresentation(statusValue) {
         normalized === 'approved' ? 'Accepted' :
         normalized === 'denied' ? 'Denied' :
         'Unknown';
-    const statusEmoji =
-        normalized === 'pending' ? '🟡' :
-        normalized === 'approved' ? '🟢' :
-        normalized === 'denied' ? '🔴' :
-        '⚪';
-
-    return { normalized, statusLabel, statusEmoji };
+    return { normalized, statusLabel };
 }
 
 export default {
@@ -192,7 +186,7 @@ export async function handleApplicationModal(interaction) {
                         formatLogLine('Application ID', `\`${application.id}\``),
                     ],
                     inlineFields: [
-                        { name: 'Status', value: '🟡 In Progress', inline: true },
+                        { name: 'Status', value: 'In Progress', inline: true },
                     ],
                     author: await resolveUserAuthor(interaction.client, interaction.user.id),
                 },
@@ -277,7 +271,7 @@ async function handleSubmit(interaction, settings) {
     );
 
     if (!applicationRole) {
-        return await replyUserError(interaction, { type: ErrorTypes.USER_INPUT, message: 'Use `/apply list` to see available applications.' });
+        return await replyUserError(interaction, { type: ErrorTypes.USER_INPUT, message: 'Use`/apply list` to see available applications.' });
     }
 
     const userApps = await getUserApplications(
@@ -345,10 +339,10 @@ async function handleStatus(interaction) {
             : 'Unknown date';
         const statusView = getApplicationStatusPresentation(application.status);
         const embed = createEmbed({
-            title: `Application #${application.id} - ${application.roleName || 'Unknown Role'}`,
+            title: `Application #${application.id} - ${application.roleName ||'Unknown Role'}`,
             description:
                 `**Application ID:** \`${application.id}\`\n` +
-                `**Status:** ${statusView.statusEmoji} ${statusView.statusLabel}\n` +
+                `**Status:** ${statusView.statusLabel}\n` +
                 `**Submitted:** ${submittedAtDisplay}`
         });
 
@@ -381,10 +375,10 @@ async function handleStatus(interaction) {
             const statusView = getApplicationStatusPresentation(application.status);
 
             embed.addFields({
-                name: `${statusView.statusEmoji} ${application.roleName || 'Unknown Role'} (${statusView.statusLabel})`,
+                name: `${application.roleName ||'Unknown Role'} (${statusView.statusLabel})`,
                 value:
                     `**ID:** \`${application.id}\`\n` +
-                    `**Status:** ${statusView.statusEmoji} ${statusView.statusLabel}\n` +
+                    `**Status:** ${statusView.statusLabel}\n` +
                     `**Submitted:** ${submittedAtDisplay}`,
                 inline: true,
             });

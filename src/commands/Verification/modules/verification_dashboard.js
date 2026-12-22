@@ -45,8 +45,8 @@ async function updateLivePanel(guild, cfg) {
             new ButtonBuilder()
                 .setCustomId('verify_user')
                 .setLabel(cfg.buttonText || botConfig.verification.defaultButtonText)
-                .setStyle(ButtonStyle.Success)
-                .setEmoji('✅'),
+                .setStyle(ButtonStyle.Secondary)
+                ,
         );
 
         await msg.edit({ embeds: [verifyEmbed], components: [verifyButton] });
@@ -64,7 +64,7 @@ function buildDashboardEmbed(cfg, guild, verifiedUserCount = 0, conflictSummary 
     const panelStatusValue = cfg.channelId ? formatPanelStatusField(panelStatus) : '`Not configured`';
 
     const embed = new EmbedBuilder()
-        .setTitle('✅ Verification System Dashboard')
+        .setTitle('Verification System Dashboard')
         .setDescription(`Manage verification settings for **${guild.name}**.\nSelect an option below to modify a setting.`)
         .setColor(getColor('info'))
         .addFields(
@@ -96,22 +96,22 @@ function buildSelectMenu(guildId) {
                 .setLabel('Change Verification Channel')
                 .setDescription('Set the channel where the verification panel is posted')
                 .setValue('channel')
-                .setEmoji('📢'),
+                ,
             new StringSelectMenuOptionBuilder()
                 .setLabel('Change Verified Role')
                 .setDescription('Set the role assigned when a user verifies')
                 .setValue('role')
-                .setEmoji('🏷️'),
+                ,
             new StringSelectMenuOptionBuilder()
                 .setLabel('Edit Verification Message')
                 .setDescription('Customise the message shown on the verification panel embed')
                 .setValue('message')
-                .setEmoji('💬'),
+                ,
             new StringSelectMenuOptionBuilder()
                 .setLabel('Edit Button Text')
                 .setDescription('Change the label on the verify button')
                 .setValue('button_text')
-                .setEmoji('🔘'),
+                ,
         );
 }
 
@@ -127,8 +127,8 @@ function buildButtonRow(cfg, guildId, disabled = false, panelStatus = null) {
             new ButtonBuilder()
                 .setCustomId(`verif_cfg_repost_${guildId}`)
                 .setLabel('Repost Panel')
-                .setStyle(ButtonStyle.Primary)
-                .setEmoji('📌')
+                .setStyle(ButtonStyle.Secondary)
+
                 .setDisabled(disabled),
         );
     }
@@ -137,8 +137,8 @@ function buildButtonRow(cfg, guildId, disabled = false, panelStatus = null) {
         new ButtonBuilder()
             .setCustomId(`verif_cfg_toggle_${guildId}`)
             .setLabel('Verification')
-            .setStyle(systemOn ? ButtonStyle.Success : ButtonStyle.Danger)
-            .setEmoji('🔒')
+            .setStyle(ButtonStyle.Secondary)
+
             .setDisabled(disabled),
     );
 
@@ -164,8 +164,8 @@ async function repostVerificationPanel(guild, cfg) {
         new ButtonBuilder()
             .setCustomId('verify_user')
             .setLabel(cfg.buttonText || botConfig.verification.defaultButtonText)
-            .setStyle(ButtonStyle.Success)
-            .setEmoji('✅'),
+            .setStyle(ButtonStyle.Secondary)
+            ,
     );
 
     return channel.send({ embeds: [verifyEmbed], components: [verifyButton] });
@@ -330,7 +330,7 @@ export default {
                     if (!wasEnabled && autoVerifyEnabled) {
                         await replyUserError(btnInteraction, {
                             type: ErrorTypes.CONFIGURATION,
-                            message: 'AutoVerify is currently enabled. Please disable AutoVerify first before enabling the manual Verification system.\n\nRun `/autoverify` to access the AutoVerify dashboard.',
+                            message: 'AutoVerify is currently enabled. Please disable AutoVerify first before enabling the manual Verification system.\n\nRun`/autoverify` to access the AutoVerify dashboard.',
                         });
                         return;
                     }
@@ -361,7 +361,7 @@ export default {
                     await btnInteraction.followUp({
                         embeds: [
                             successEmbed(
-                                '✅ System Updated',
+                                ' System Updated',
                                 `The verification system is now **${cfg.enabled ? 'enabled' : 'disabled'}**.`,
                             ),
                         ],
@@ -409,7 +409,7 @@ async function handleChannel(selectInteraction, rootInteraction, cfg, guildId, c
             new EmbedBuilder()
                 .setTitle('Change Verification Channel')
                 .setDescription(
-                    `**Current:** ${cfg.channelId ?`<#${cfg.channelId}>`: '`Not set`'}\n\nSelect the channel where the verification panel will be posted.\n\n> ⚠️ The existing panel will be deleted and re-posted in the new channel.`,
+                    `**Current:** ${cfg.channelId ?`<#${cfg.channelId}>`: '`Not set`'}\n\nSelect the channel where the verification panel will be posted.\n\n>  The existing panel will be deleted and re-posted in the new channel.`,
                 )
                 .setColor(getColor('info')),
         ],
@@ -460,8 +460,8 @@ async function handleChannel(selectInteraction, rootInteraction, cfg, guildId, c
                     new ButtonBuilder()
                         .setCustomId('verify_user')
                         .setLabel(cfg.buttonText || botConfig.verification.defaultButtonText)
-                        .setStyle(ButtonStyle.Success)
-                        .setEmoji('✅'),
+                        .setStyle(ButtonStyle.Secondary)
+                        ,
                 );
 
                 const newMsg = await newChannel.send({ embeds: [verifyEmbed], components: [verifyButton] });

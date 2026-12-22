@@ -44,7 +44,7 @@ function buildDashboardEmbed(cfg, guild) {
     const ignoredRoValue = ignoredRoles.length > 0 ? ignoredRoles.map(id => `<@&${id}>`).join(',') : '`None`';
 
     return new EmbedBuilder()
-        .setTitle('⚡ Leveling System Dashboard')
+        .setTitle('Leveling System Dashboard')
         .setDescription(`Manage leveling settings for **${guild.name}**.\nSelect an option below to modify a setting.`)
         .setColor(getColor('info'))
         .addFields(
@@ -72,42 +72,42 @@ function buildSelectMenu(guildId) {
                 .setLabel('Change Level-up Channel')
                 .setDescription('Set the channel where level-up notifications are sent')
                 .setValue('channel')
-                .setEmoji('📢'),
+                ,
             new StringSelectMenuOptionBuilder()
                 .setLabel('Edit Level-up Message')
                 .setDescription('Customise the message shown when a user levels up')
                 .setValue('message')
-                .setEmoji('💬'),
+                ,
             new StringSelectMenuOptionBuilder()
                 .setLabel('Set XP Range')
                 .setDescription('Set the minimum and maximum XP rewarded per message')
                 .setValue('xp_range')
-                .setEmoji('🎲'),
+                ,
             new StringSelectMenuOptionBuilder()
                 .setLabel('Set XP Cooldown')
                 .setDescription('Seconds between XP grants for the same user')
                 .setValue('xp_cooldown')
-                .setEmoji('⏱️'),
+                ,
             new StringSelectMenuOptionBuilder()
                 .setLabel('Add Role Reward')
                 .setDescription('Award a role when a user reaches a specific level')
                 .setValue('role_reward_add')
-                .setEmoji('🏆'),
+                ,
             new StringSelectMenuOptionBuilder()
                 .setLabel('Remove Role Reward')
                 .setDescription('Remove a role reward from a specific level')
                 .setValue('role_reward_remove')
-                .setEmoji('\ud83d\uddd1\ufe0f'),
+                ,
             new StringSelectMenuOptionBuilder()
                 .setLabel('Ignored Channels')
                 .setDescription('Toggle channels where XP will not be awarded')
                 .setValue('ignore_channels')
-                .setEmoji('\ud83d\udeab'),
+                ,
             new StringSelectMenuOptionBuilder()
                 .setLabel('Ignored Roles')
                 .setDescription('Toggle roles that will not receive XP')
                 .setValue('ignore_roles')
-                .setEmoji('\ud83d\udeab'),
+                ,
         );
 }
 
@@ -118,14 +118,14 @@ function buildButtonRow(cfg, guildId, disabled = false) {
         new ButtonBuilder()
             .setCustomId(`level_cfg_toggle_announce_${guildId}`)
             .setLabel('Announcements')
-            .setStyle(announceOn ? ButtonStyle.Success : ButtonStyle.Danger)
-            .setEmoji('📣')
+            .setStyle(ButtonStyle.Secondary)
+
             .setDisabled(disabled),
         new ButtonBuilder()
             .setCustomId(`level_cfg_toggle_system_${guildId}`)
             .setLabel('Leveling')
-            .setStyle(systemOn ? ButtonStyle.Success : ButtonStyle.Danger)
-            .setEmoji('⚡')
+            .setStyle(ButtonStyle.Secondary)
+
             .setDisabled(disabled),
     );
 }
@@ -206,7 +206,7 @@ export default {
                         await btnInteraction.followUp({
                             embeds: [
                                 successEmbed(
-                                    '✅ Announcements Updated',
+                                    ' Announcements Updated',
                                     `Level-up announcements are now **${cfg.announceLevelUp ? 'enabled' : 'disabled'}**.`,
                                 ),
                             ],
@@ -219,7 +219,7 @@ export default {
                         await btnInteraction.followUp({
                             embeds: [
                                 successEmbed(
-                                    '✅ System Updated',
+                                    ' System Updated',
                                     `The leveling system is now **${cfg.enabled ? 'enabled' : 'disabled'}**.${!cfg.enabled ? '\nUsers will not earn XP until the system is re-enabled.' : ''}`,
                                 ),
                             ],
@@ -245,7 +245,7 @@ export default {
 async function handleRoleRewardAdd(selectInteraction, rootInteraction, cfg, guildId, client) {
     const modal = new ModalBuilder()
         .setCustomId(`level_cfg_role_reward_add_${guildId}`)
-        .setTitle('🏆 Add Role Reward');
+        .setTitle('Add Role Reward');
 
     const roleSelect = new RoleSelectMenuBuilder()
         .setCustomId('reward_role')
@@ -319,7 +319,7 @@ async function handleRoleRewardRemove(selectInteraction, rootInteraction, cfg, g
 
     const modal = new ModalBuilder()
         .setCustomId(`level_cfg_role_reward_remove_${guildId}`)
-        .setTitle('🗑️ Remove Role Reward');
+        .setTitle('Remove Role Reward');
 
     const infoInput = new TextInputBuilder()
         .setCustomId('current_rewards')
@@ -538,7 +538,7 @@ async function handleIgnoreRoles(selectInteraction, rootInteraction, cfg, guildI
 async function handleMessage(selectInteraction, rootInteraction, cfg, guildId, client) {
     const modal = new ModalBuilder()
         .setCustomId('level_cfg_message')
-        .setTitle('💬 Edit Level-up Message')
+        .setTitle('Edit Level-up Message')
         .addComponents(
             new ActionRowBuilder().addComponents(
                 new TextInputBuilder()
@@ -581,7 +581,7 @@ async function handleMessage(selectInteraction, rootInteraction, cfg, guildId, c
     await submitted.reply({
         embeds: [
             successEmbed(
-                '✅ Message Updated',
+                ' Message Updated',
                 `Level-up message saved.\n**Preview:** ${preview}`,
             ),
         ],
@@ -656,7 +656,7 @@ async function handleXpRange(selectInteraction, rootInteraction, cfg, guildId, c
     await submitted.reply({
         embeds: [
             successEmbed(
-                '✅ XP Range Updated',
+                ' XP Range Updated',
                 `Users will now earn between **${newMin}** and **${newMax}** XP per message.`,
             ),
         ],
@@ -669,7 +669,7 @@ async function handleXpRange(selectInteraction, rootInteraction, cfg, guildId, c
 async function handleXpCooldown(selectInteraction, rootInteraction, cfg, guildId, client) {
     const modal = new ModalBuilder()
         .setCustomId('level_cfg_cooldown')
-        .setTitle('⏱️ Set XP Cooldown')
+        .setTitle('Set XP Cooldown')
         .addComponents(
             new ActionRowBuilder().addComponents(
                 new TextInputBuilder()
@@ -710,8 +710,8 @@ async function handleXpCooldown(selectInteraction, rootInteraction, cfg, guildId
     await submitted.reply({
         embeds: [
             successEmbed(
-                '✅ Cooldown Updated',
-                `XP cooldown set to **${newCooldown} second${newCooldown !== 1 ? 's' : ''}**.${newCooldown === 0 ? '\n> ⚠️ A cooldown of 0 means XP is granted on every message.' : ''}`,
+                ' Cooldown Updated',
+                `XP cooldown set to **${newCooldown} second${newCooldown !== 1 ? 's' : ''}**.${newCooldown === 0 ? '\n>  A cooldown of 0 means XP is granted on every message.' : ''}`,
             ),
         ],
         flags: MessageFlags.Ephemeral,

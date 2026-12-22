@@ -26,9 +26,9 @@ export const DASHBOARD_REFRESH = 'cmdaccess_refresh';
 export const DASHBOARD_HOME = 'cmdaccess_home';
 
 const STATUS = {
-  enabled: '🟢',
-  partial: '🟡',
-  disabled: '🔴',
+  enabled: 'Enabled',
+  partial: 'Partial',
+  disabled: 'Disabled',
 };
 
 function customId(base, guildId, suffix = '') {
@@ -80,22 +80,22 @@ export function buildOverviewEmbed(snapshot, guild) {
 
   const categoryLines = snapshot.categories.map((category) => {
     const icon = getCategoryStatus(category);
-    const subcommandNote = category.commands.some((c) => c.isSubcommand) ? ' · incl. subcommands' : '';
-    return `${icon} ${category.icon} **${category.displayName}** — ${category.enabledCount}/${category.totalCount}${subcommandNote}`;
+    const subcommandNote = category.commands.some((c) => c.isSubcommand) ? ' · includes subcommands' : '';
+    return `**${category.displayName}** — ${category.enabledCount}/${category.totalCount} (${icon}${subcommandNote})`;
   });
 
   const fields = [
     {
-      name: '📊 Summary',
+      name: 'Summary',
       value: [
         `**${snapshot.enabledTotal}/${snapshot.totalCommands}** entries enabled`,
-        `${STATUS.enabled} ${fullyEnabled} fully on · ${STATUS.partial} ${partial} partial · ${STATUS.disabled} ${disabled} off`,
+        `${fullyEnabled} fully enabled · ${partial} partial · ${disabled} disabled`,
       ].join('\n'),
       inline: false,
     },
     {
-      name: '🔑 Legend',
-      value: `${STATUS.enabled} All enabled · ${STATUS.partial} Some disabled · ${STATUS.disabled} Category off`,
+      name: 'Status',
+      value: 'Enabled, partial, or disabled',
       inline: false,
     },
   ];
@@ -103,7 +103,7 @@ export function buildOverviewEmbed(snapshot, guild) {
   const chunks = chunkLines(categoryLines);
   chunks.forEach((chunk, index) => {
     fields.push({
-      name: index === 0 ? '📁 Categories' : '📁 Categories (cont.)',
+      name: index === 0 ? 'Categories' : 'Categories (cont.)',
       value: chunk,
       inline: false,
     });
@@ -119,11 +119,11 @@ export function buildOverviewEmbed(snapshot, guild) {
   });
 
   return createEmbed({
-    title: '⚙️ Command Access',
-    description: `Manage slash and prefix commands for **${guild.name}**. Subcommands (e.g. \`birthday list\`) are listed separately.`,
+    title: 'Command Access',
+    description: `Manage commands for **${guild.name}**.`,
     color: 'info',
     fields,
-    footer: '🔒 commands & configwizard always stay available',
+    footer: 'Commands and configwizard stay available.',
   });
 }
 
@@ -138,8 +138,8 @@ export function buildCategoryEmbed(category, guild) {
   const commandLines = category.commands.map((command) => {
     const enabled = category.enabledCommands.includes(command.name);
     const icon = enabled ? STATUS.enabled : STATUS.disabled;
-    const lock = command.protected ? ' 🔒' : '';
-    return `${icon} ${formatCommandLabel(command)}${lock}`;
+    const protection = command.protected ? ' (protected)' : '';
+    return `${icon} ${formatCommandLabel(command)}${protection}`;
   });
 
   const fields = [
@@ -149,7 +149,7 @@ export function buildCategoryEmbed(category, guild) {
       inline: true,
     },
     {
-      name: '📈 Count',
+      name: 'Count',
       value: `${category.enabledCount}/${category.totalCount} enabled`,
       inline: true,
     },
@@ -158,7 +158,7 @@ export function buildCategoryEmbed(category, guild) {
   const chunks = chunkLines(commandLines);
   chunks.forEach((chunk, index) => {
     fields.push({
-      name: index === 0 ? '📋 Commands & Subcommands' : '📋 (cont.)',
+      name: index === 0 ? 'Commands & Subcommands' : 'Commands (cont.)',
       value: chunk,
       inline: false,
     });
@@ -174,11 +174,11 @@ export function buildCategoryEmbed(category, guild) {
   });
 
   return createEmbed({
-    title: `${category.icon} ${category.displayName}`,
+    title: category.displayName,
     description: `Command access for **${guild.name}**.`,
     color: category.categoryDisabled ? 'error' : category.disabledCount > 0 ? 'warning' : 'success',
     fields,
-    footer: '🔒 Protected entries cannot be disabled',
+    footer: 'Protected entries cannot be disabled',
   });
 }
 
@@ -188,22 +188,21 @@ export function buildOverviewComponents(guildId, snapshot) {
     return new StringSelectMenuOptionBuilder()
       .setLabel(`${category.displayName}`.slice(0, 100))
       .setDescription(`${status} ${category.enabledCount}/${category.totalCount} enabled`.slice(0, 100))
-      .setValue(category.key)
-      .setEmoji(category.icon);
+      .setValue(category.key);
   });
 
   return [
     new ActionRowBuilder().addComponents(
       new StringSelectMenuBuilder()
         .setCustomId(customId(DASHBOARD_CATEGORY_SELECT, guildId))
-        .setPlaceholder('📁 Select a category...')
+        .setPlaceholder('Select a category...')
         .addOptions(categoryOptions),
     ),
     new ActionRowBuilder().addComponents(
       new ButtonBuilder()
         .setCustomId(customId(DASHBOARD_REFRESH, guildId))
         .setLabel('Refresh')
-        .setEmoji('🔄')
+
         .setStyle(ButtonStyle.Secondary),
     ),
   ];
@@ -219,7 +218,7 @@ export function buildCategoryComponents(guildId, category) {
 
     return new StringSelectMenuOptionBuilder()
       .setLabel(label)
-      .setDescription((enabled ? '🟢 Enabled — click to disable' : '🔴 Disabled — click to enable').slice(0, 100))
+      .setDescription((enabled ? ' Enabled — click to disable' : ' Disabled — click to enable').slice(0, 100))
       .setValue(command.name);
   });
 
@@ -228,27 +227,26 @@ export function buildCategoryComponents(guildId, category) {
       new ButtonBuilder()
         .setCustomId(customId(DASHBOARD_HOME, guildId))
         .setLabel('Back')
-        .setEmoji('◀️')
+
         .setStyle(ButtonStyle.Secondary),
       new ButtonBuilder()
         .setCustomId(customId(DASHBOARD_TOGGLE_CATEGORY, guildId, category.key))
         .setLabel(category.categoryDisabled ? 'Enable Category' : 'Disable Category')
-        .setEmoji(category.categoryDisabled ? '🟢' : '🔴')
-        .setStyle(category.categoryDisabled ? ButtonStyle.Success : ButtonStyle.Danger),
+        .setStyle(ButtonStyle.Secondary),
       new ButtonBuilder()
         .setCustomId(customId(DASHBOARD_ENABLE_ALL, guildId, category.key))
         .setLabel('Enable All')
-        .setEmoji('✅')
-        .setStyle(ButtonStyle.Success),
+
+        .setStyle(ButtonStyle.Secondary),
       new ButtonBuilder()
         .setCustomId(customId(DASHBOARD_DISABLE_ALL, guildId, category.key))
         .setLabel('Disable All')
-        .setEmoji('⛔')
-        .setStyle(ButtonStyle.Danger),
+
+        .setStyle(ButtonStyle.Secondary),
       new ButtonBuilder()
         .setCustomId(customId(DASHBOARD_RESET_COMMANDS, guildId, category.key))
         .setLabel('Clear Overrides')
-        .setEmoji('🧹')
+
         .setStyle(ButtonStyle.Secondary),
     ),
   ];

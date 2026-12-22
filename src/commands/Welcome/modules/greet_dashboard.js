@@ -59,7 +59,7 @@ function buildDashboardEmbed(cfg, guild) {
     const goodbyePreview = `\`${rawGoodbye.length > 55 ? rawGoodbye.substring(0, 55) + '…' : rawGoodbye}\``;
 
     return new EmbedBuilder()
-        .setTitle('👋 Greet System Dashboard')
+        .setTitle('Greet System Dashboard')
         .setDescription(
             `Manage welcome & goodbye settings for **${guild.name}**.\nUse the toggles to enable/disable each side, then select an option to edit.`,
         )
@@ -87,32 +87,32 @@ function buildSelectMenu(guildId) {
                 .setLabel('Welcome Channel')
                 .setDescription('Set the channel where welcome messages are sent')
                 .setValue('welcome_channel')
-                .setEmoji('🟢'),
+                ,
             new StringSelectMenuOptionBuilder()
                 .setLabel('Welcome Message')
                 .setDescription('Edit the text shown when a member joins')
                 .setValue('welcome_message')
-                .setEmoji('💬'),
+                ,
             new StringSelectMenuOptionBuilder()
                 .setLabel('Welcome Image')
                 .setDescription('Set the image for welcome messages')
                 .setValue('welcome_image')
-                .setEmoji('🖼️'),
+                ,
             new StringSelectMenuOptionBuilder()
                 .setLabel('Goodbye Channel')
                 .setDescription('Set the channel where goodbye messages are sent')
                 .setValue('goodbye_channel')
-                .setEmoji('🔴'),
+                ,
             new StringSelectMenuOptionBuilder()
                 .setLabel('Goodbye Message')
                 .setDescription('Edit the text shown when a member leaves')
                 .setValue('goodbye_message')
-                .setEmoji('💬'),
+                ,
             new StringSelectMenuOptionBuilder()
                 .setLabel('Goodbye Image')
                 .setDescription('Set the image for goodbye messages')
                 .setValue('goodbye_image')
-                .setEmoji('🖼️'),
+                ,
         );
 }
 
@@ -127,28 +127,28 @@ function buildButtonRow(cfg, guildId, disabled = false) {
             new ButtonBuilder()
                 .setCustomId(`greet_cfg_toggle_welcome_${guildId}`)
                 .setLabel('Welcome')
-                .setStyle(welcomeOn ? ButtonStyle.Success : ButtonStyle.Danger)
-                .setEmoji('🟢')
+                .setStyle(ButtonStyle.Secondary)
+
                 .setDisabled(disabled),
             new ButtonBuilder()
                 .setCustomId(`greet_cfg_toggle_goodbye_${guildId}`)
                 .setLabel('Goodbye')
-                .setStyle(goodbyeOn ? ButtonStyle.Success : ButtonStyle.Danger)
-                .setEmoji('🔴')
+                .setStyle(ButtonStyle.Secondary)
+
                 .setDisabled(disabled),
         ),
         new ActionRowBuilder().addComponents(
             new ButtonBuilder()
                 .setCustomId(`greet_cfg_ping_welcome_${guildId}`)
                 .setLabel('Ping Welcome')
-                .setStyle(welcomePingOn ? ButtonStyle.Primary : ButtonStyle.Secondary)
-                .setEmoji('🔔')
+                .setStyle(ButtonStyle.Secondary)
+
                 .setDisabled(disabled),
             new ButtonBuilder()
                 .setCustomId(`greet_cfg_ping_goodbye_${guildId}`)
                 .setLabel('Ping Goodbye')
-                .setStyle(goodbyePingOn ? ButtonStyle.Primary : ButtonStyle.Secondary)
-                .setEmoji('🔔')
+                .setStyle(ButtonStyle.Secondary)
+
                 .setDisabled(disabled),
         ),
     ];
@@ -277,7 +277,7 @@ export default {
                         await sendEphemeralFollowUp(btnInteraction, {
                             embeds: [
                                 successEmbed(
-                                    '✅ Welcome Updated',
+                                    ' Welcome Updated',
                                     `Welcome messages are now **${cfg.enabled ? 'enabled' : 'disabled'}**.`,
                                 ),
                             ],
@@ -288,7 +288,7 @@ export default {
                         await sendEphemeralFollowUp(btnInteraction, {
                             embeds: [
                                 successEmbed(
-                                    '✅ Goodbye Updated',
+                                    ' Goodbye Updated',
                                     `Goodbye messages are now **${cfg.goodbyeEnabled ? 'enabled' : 'disabled'}**.`,
                                 ),
                             ],
@@ -299,7 +299,7 @@ export default {
                         await sendEphemeralFollowUp(btnInteraction, {
                             embeds: [
                                 successEmbed(
-                                    '✅ Welcome Ping Updated',
+                                    ' Welcome Ping Updated',
                                     `Joining users will${cfg.welcomePing ? '' : ' **not**'} be pinged in the welcome message.`,
                                 ),
                             ],
@@ -310,7 +310,7 @@ export default {
                         await sendEphemeralFollowUp(btnInteraction, {
                             embeds: [
                                 successEmbed(
-                                    '✅ Goodbye Ping Updated',
+                                    ' Goodbye Ping Updated',
                                     `Leaving users will${cfg.goodbyePing ? '' : ' **not**'} be pinged in the goodbye message.`,
                                 ),
                             ],
@@ -367,7 +367,7 @@ async function handleWelcomeChannel(selectInteraction, rootInteraction, cfg, gui
     await sendEphemeralFollowUp(selectInteraction, {
         embeds: [
             new EmbedBuilder()
-                .setTitle('🟢 Welcome Channel')
+                .setTitle('Welcome Channel')
                 .setDescription(
                     `**Current:** ${cfg.channelId ?`<#${cfg.channelId}>`: '`Not set`'}\n\nSelect the channel where welcome messages will be sent.`,
                 )
@@ -516,7 +516,7 @@ async function handleWelcomeImage(selectInteraction, rootInteraction, cfg, guild
         try {
             new URL(imageUrl);
             if (!['http:', 'https:'].includes(new URL(imageUrl).protocol)) {
-                await replyUserError(submitted, { type: ErrorTypes.VALIDATION, message: 'Image URL must start with `http://` or `https://`.' });
+                await replyUserError(submitted, { type: ErrorTypes.VALIDATION, message: 'Image URL must start with`http://` or `https://`.' });
                 return;
             }
         } catch {
@@ -547,7 +547,7 @@ async function handleWelcomePing(selectInteraction, rootInteraction, cfg, guildI
     await sendEphemeralFollowUp(selectInteraction, {
         embeds: [
             successEmbed(
-                '✅ Welcome Ping Updated',
+                ' Welcome Ping Updated',
                 `Joining users will${cfg.welcomePing ? '' : ' **not**'} be pinged in the welcome message.`,
             ),
         ],
@@ -570,7 +570,7 @@ async function handleGoodbyeChannel(selectInteraction, rootInteraction, cfg, gui
     await sendEphemeralFollowUp(selectInteraction, {
         embeds: [
             new EmbedBuilder()
-                .setTitle('🔴 Goodbye Channel')
+                .setTitle('Goodbye Channel')
                 .setDescription(
                     `**Current:** ${cfg.goodbyeChannelId ?`<#${cfg.goodbyeChannelId}>`: '`Not set`'}\n\nSelect the channel where goodbye messages will be sent.`,
                 )
@@ -723,7 +723,7 @@ async function handleGoodbyeImage(selectInteraction, rootInteraction, cfg, guild
         try {
             new URL(imageUrl);
             if (!['http:', 'https:'].includes(new URL(imageUrl).protocol)) {
-                await replyUserError(submitted, { type: ErrorTypes.VALIDATION, message: 'Image URL must start with `http://` or `https://`.' });
+                await replyUserError(submitted, { type: ErrorTypes.VALIDATION, message: 'Image URL must start with`http://` or `https://`.' });
                 return;
             }
         } catch {
@@ -761,7 +761,7 @@ async function handleGoodbyePing(selectInteraction, rootInteraction, cfg, guildI
     await sendEphemeralFollowUp(selectInteraction, {
         embeds: [
             successEmbed(
-                '✅ Goodbye Ping Updated',
+                ' Goodbye Ping Updated',
                 `Leaving users will${cfg.goodbyePing ? '' : ' **not**'} be pinged in the goodbye message.`,
             ),
         ],

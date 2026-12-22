@@ -1,6 +1,6 @@
-# Contributing to TitanBot
+# Contributing to Ghost
 
-Thank you for your interest in contributing to TitanBot! This guide covers local setup, project conventions, and what we look for in pull requests.
+Thanks for contributing to Ghost. This guide covers setup and project conventions.
 
 ## Ways to Contribute
 
@@ -50,12 +50,11 @@ For Docker-based setup, see [README.md](README.md#docker-deployment-recommended)
 Use descriptive branch names, for example:
 
 - `fix/ticket-panel-refresh`
-- `feat/economy-shop-filter`
 - `docs/contributing-guide`
 
 ## Database & Migrations
 
-TitanBot uses PostgreSQL as its primary store. If PostgreSQL is unreachable at startup, the bot can operate in a **degraded in-memory mode** — but that mode is not suitable for production and should not be the only way you test persistence-related changes.
+Ghost uses PostgreSQL as its primary store. If PostgreSQL is unreachable at startup, the bot can operate in a **degraded in-memory mode** — but that mode is not suitable for production and should not be the only way you test persistence-related changes.
 
 Useful commands:
 
